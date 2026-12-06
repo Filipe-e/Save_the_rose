@@ -34,17 +34,23 @@ class Player{
 
         virtual ~Player(){}
 
-        const string& getname(){ 
+        const string& getName(){ 
             return name; 
         }
-        const double getlife(){
+        const double getLife(){
             return life; 
         }
         const double getBaseDamage(){
             return baseDamage; 
         }
-        const double getresistance(){
+        const double getResistance(){
             return resistance;
+        }
+        const int getWeight(){
+            return weight; 
+        }
+        const int getCoins(){
+            return coins; 
         }
         const Equipment getPrimaryWeapon(){
             return *PrimaryWeapon;
@@ -55,19 +61,19 @@ class Player{
         const Armor getArmor(){
             return *armor;
         }
-        vector<Itens>* getIten(){
+        vector<Itens>* getItens(){
             return itens;
         }
 
-        virtual void setlife(double newlife) {
+        virtual void setLife(double newlife) {
             life += newlife;
             if (life < 0) life = 0;
         }
 
-        void setdamage(double newdamage){ 
+        void setDamage(double newdamage){ 
             baseDamage = newdamage; 
         }
-        void setresistance(double newresistance){
+        void setResistance(double newresistance){
             resistance = newresistance; 
         }
 
@@ -84,7 +90,7 @@ class Player{
 
         virtual double attack(Player& target) {
             double actual_damage = target.defense(baseDamage);
-            target.setlife(-actual_damage);
+            target.setLife(-actual_damage);
             return actual_damage;
         }
 };
@@ -211,8 +217,8 @@ class Archer : public Player{
             // Armor actions
             if(armor != nullptr){
                 if (damage_sustained > 0 && armor->status_armor()) {
-                    damage_sustained -= armor->getResistence();
-                    armor->deterioration(armor->getResistence());
+                    damage_sustained -= armor->getResistance();
+                    armor->deterioration(armor->getResistance());
                 }
             }
             // Base Resistence
@@ -228,58 +234,58 @@ class Archer : public Player{
             
             switch (weapon){
                 case 1:
-                        if(PrimaryWeapon == nullptr) break;
+                    if(PrimaryWeapon == nullptr) break;
+                    if (PrimaryWeapon->status()) {
+                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()); 
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            if(doubleShoot) damage += longweapon->shoot();
+                            break;
+                        }
+                        damage += PrimaryWeapon->getExdamage();
+                    }
+                    break;
+                case 2:
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()); 
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            if(doubleShoot) damage += longweapon->shoot();
+                            break;
+                        }
+                        damage += SecondaryWeapon->getExdamage();
+                    }
+                    break;
+                case 3:
+                    if(PrimaryWeapon != nullptr){
                         if (PrimaryWeapon->status()) {
-                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()); 
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
                             if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                 damage += longweapon->shoot();
                                 if(doubleShoot) damage += longweapon->shoot();
-                                break;
                             }
-                            damage += PrimaryWeapon->getExdamage();
-                        }
-                        break;
-                    case 2:
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()); 
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                if(doubleShoot) damage += longweapon->shoot();
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage();
-                        }
-                        break;
-                    case 3:
-                        if(PrimaryWeapon != nullptr){
-                            if (PrimaryWeapon->status()) {
-                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
-                                    damage += longweapon->shoot();
-                                    if(doubleShoot) damage += longweapon->shoot();
-                                }
-                                else{
-                                    damage += PrimaryWeapon->getExdamage();
-                                }
+                            else{
+                                damage += PrimaryWeapon->getExdamage();
                             }
                         }
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                if(doubleShoot) damage += longweapon->shoot();
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage();
+                    }
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            if(doubleShoot) damage += longweapon->shoot();
+                            break;
                         }
-                        break;
-                    default:
-                        break;
+                        damage += SecondaryWeapon->getExdamage();
+                    }
+                    break;
+                default:
+                    break;
             }
             damage = target.defense(damage);
-            target.setlife(-damage);
+            target.setLife(-damage);
             return damage;
         }
 };
@@ -404,8 +410,8 @@ class Knight : public Player{
             // Armor actions
             if(armor != nullptr){
                 if (damage_sustained > 0 && armor->status_armor()) {
-                    damage_sustained -= armor->getResistence();
-                    armor->deterioration(armor->getResistence());
+                    damage_sustained -= armor->getResistance();
+                    armor->deterioration(armor->getResistance());
                 }
             }
             // Base Resistence
@@ -421,87 +427,87 @@ class Knight : public Player{
             
             switch (weapon){
                 case 1:
-                        if(PrimaryWeapon == nullptr) break;
+                    if(PrimaryWeapon == nullptr) break;
+                    if (PrimaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += PrimaryWeapon->getExdamage(); 
+                        if(defesenveStance){
+                            if (defesenve_stance()) damage /= 2;
+                        }
+                        if(PrimaryWeapon->getName().find("Sword") != string::npos || PrimaryWeapon->getName().find("Shield") != string::npos){ 
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()/2);
+                            break;
+                        }
+                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                    }
+                    break;
+                case 2:
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += SecondaryWeapon->getExdamage(); 
+                        if(defesenveStance){
+                            if (defesenve_stance()) damage /= 2;
+                        }
+                        if(SecondaryWeapon->getName().find("Sword") != string::npos || SecondaryWeapon->getName().find("Shield") != string::npos){ 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()/2);
+                            break;
+                        }
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                    break;
+                case 3:
+                    if(PrimaryWeapon != nullptr){
                         if (PrimaryWeapon->status()) {
                             if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                 damage += longweapon->shoot();
                                 PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                break;
                             }
-                            damage += PrimaryWeapon->getExdamage(); 
-                            if(defesenveStance){
-                                if (defesenve_stance()) damage /= 2;
-                            }
-                            if(PrimaryWeapon->getName().find("Sword") != string::npos || PrimaryWeapon->getName().find("Shield") != string::npos){ 
-                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()/2);
-                                break;
-                            }
-                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                        }
-                        break;
-                    case 2:
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            if(defesenveStance){
-                                if (defesenve_stance()) damage /= 2;
-                            }
-                            if(SecondaryWeapon->getName().find("Sword") != string::npos || SecondaryWeapon->getName().find("Shield") != string::npos){ 
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()/2);
-                                break;
-                            }
-                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                        }
-                        break;
-                    case 3:
-                        if(PrimaryWeapon != nullptr){
-                            if (PrimaryWeapon->status()) {
-                                if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
-                                    damage += longweapon->shoot();
+                            else {
+                                damage += PrimaryWeapon->getExdamage(); 
+                                if(defesenveStance){
+                                    if (defesenve_stance()) damage /= 2;
+                                }
+                                if(PrimaryWeapon->getName().find("Sword") != string::npos || PrimaryWeapon->getName().find("Shield") != string::npos){ 
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()/2);   
+                                }
+                                else{
                                     PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
                                 }
-                                else {
-                                    damage += PrimaryWeapon->getExdamage(); 
-                                    if(defesenveStance){
-                                        if (defesenve_stance()) damage /= 2;
-                                    }
-                                    if(PrimaryWeapon->getName().find("Sword") != string::npos || PrimaryWeapon->getName().find("Shield") != string::npos){ 
-                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()/2);   
-                                    }
-                                    else{
-                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                    }
-                                }
                             }
                         }
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            if(defesenveStance){
-                                if (defesenve_stance()) damage /= 2;
-                            }
-                            if(SecondaryWeapon->getName().find("Sword") != string::npos || SecondaryWeapon->getName().find("Shield") != string::npos){ 
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()/2);
-                                break;
-                            }
+                    }
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
                             SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
                         }
-                        break;
-                    default:
-                        break;
+                        damage += SecondaryWeapon->getExdamage(); 
+                        if(defesenveStance){
+                            if (defesenve_stance()) damage /= 2;
+                        }
+                        if(SecondaryWeapon->getName().find("Sword") != string::npos || SecondaryWeapon->getName().find("Shield") != string::npos){ 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()/2);
+                            break;
+                        }
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                    break;
+                default:
+                    break;
             }
             damage = target.defense(damage);
-            target.setlife(-damage);
+            target.setLife(-damage);
             return damage;
         }
 };
@@ -577,8 +583,8 @@ class Murder : public Player{
             // Armor actions
             if(armor != nullptr){
                 if (damage_sustained > 0 && armor->status_armor()) {
-                    damage_sustained -= armor->getResistence();
-                    armor->deterioration(armor->getResistence());
+                    damage_sustained -= armor->getResistance();
+                    armor->deterioration(armor->getResistance());
                 }
             }
             // Base Resistence
@@ -594,83 +600,83 @@ class Murder : public Player{
             
             switch (weapon){
                 case 1:
-                        if(PrimaryWeapon == nullptr) break;
+                    if(PrimaryWeapon == nullptr) break;
+                    if (PrimaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += PrimaryWeapon->getExdamage(); 
+                        if(defesenve_futive(weight) && furtive) damage *= 2;
+                        
+                        if(PrimaryWeapon->getName().find("daggers") != string::npos){ 
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()/2);
+                            break;
+                        }
+                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                 
+                    }
+                    break;
+                case 2:
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += SecondaryWeapon->getExdamage(); 
+                        if(defesenve_futive(weight) && furtive) damage *= 2;
+                        if(SecondaryWeapon->getName().find("daggers") != string::npos){ 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()/2);
+                            break;
+                        }
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                 
+                    }
+                    break;
+                case 3:
+                    if(PrimaryWeapon != nullptr){
                         if (PrimaryWeapon->status()) {
                             if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                 damage += longweapon->shoot();
                                 PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                break;
                             }
-                            damage += PrimaryWeapon->getExdamage(); 
-                            if(defesenve_futive(weight) && furtive) damage *= 2;
-                            
-                            if(PrimaryWeapon->getName().find("daggers") != string::npos){ 
-                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()/2);
-                                break;
-                            }
-                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                     
-                        }
-                        break;
-                    case 2:
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            if(defesenve_futive(weight) && furtive) damage *= 2;
-                            if(SecondaryWeapon->getName().find("daggers") != string::npos){ 
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()/2);
-                                break;
-                            }
-                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                     
-                        }
-                        break;
-                    case 3:
-                        if(PrimaryWeapon != nullptr){
-                            if (PrimaryWeapon->status()) {
-                                if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
-                                    damage += longweapon->shoot();
+                            else {
+                                damage += PrimaryWeapon->getExdamage(); 
+                                if(defesenve_futive(weight) && furtive) damage *= 2;
+                                if(PrimaryWeapon->getName().find("daggers") != string::npos){ 
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()/2);
+                                    
+                                }
+                                else{
                                     PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
                                 }
-                                else {
-                                    damage += PrimaryWeapon->getExdamage(); 
-                                    if(defesenve_futive(weight) && furtive) damage *= 2;
-                                    if(PrimaryWeapon->getName().find("daggers") != string::npos){ 
-                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage()/2);
-                                        
-                                    }
-                                    else{
-                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                    }
-                                }
                             }
                         }
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            if(defesenve_futive(weight) && furtive) damage *= 1.2;
-                            if(SecondaryWeapon->getName().find("daggers") != string::npos){ 
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()/2);
-                                break;
-                            }
+                    }
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
                             SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
                         }
-                        break;
-                    default:
-                        break;
+                        damage += SecondaryWeapon->getExdamage(); 
+                        if(defesenve_futive(weight) && furtive) damage *= 1.2;
+                        if(SecondaryWeapon->getName().find("daggers") != string::npos){ 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage()/2);
+                            break;
+                        }
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                    break;
+                default:
+                    break;
             }
             damage = target.defense(damage);
-            target.setlife(-damage);
+            target.setLife(-damage);
             return damage;
         }
 };
@@ -749,8 +755,8 @@ class Spearman : public Player{
             // Armor actions
             if(armor != nullptr){
                 if (damage_sustained > 0 && armor->status_armor()) {
-                    damage_sustained -= armor->getResistence();
-                    armor->deterioration(armor->getResistence());
+                    damage_sustained -= armor->getResistance();
+                    armor->deterioration(armor->getResistance());
                 }
             }
             // Base Resistence
@@ -766,87 +772,87 @@ class Spearman : public Player{
             
             switch (weapon){
                 case 1:
-                        if(PrimaryWeapon == nullptr) break;
+                    if(PrimaryWeapon == nullptr) break;
+                    if (PrimaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += PrimaryWeapon->getExdamage(); 
+                        damage *= impulse();
+                        acceleration--;
+                        if(acceleration < 1) acceleration = 1;
+                        if(PrimaryWeapon->getName().find("lancer") != string::npos){ 
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
+                            break;
+                        }
+                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                    }
+                    break;
+                case 2:
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += SecondaryWeapon->getExdamage(); 
+                        damage *= impulse();
+                        acceleration--;
+                        if(acceleration < 1) acceleration = 1;
+                        if(SecondaryWeapon->getName().find("lancer") != string::npos){ 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
+                            break;
+                        }
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                    break;
+                case 3:
+                    if(PrimaryWeapon != nullptr){
                         if (PrimaryWeapon->status()) {
                             if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                 damage += longweapon->shoot();
                                 PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                break;
                             }
-                            damage += PrimaryWeapon->getExdamage(); 
-                            damage *= impulse();
-                            acceleration--;
-                            if(acceleration < 1) acceleration = 1;
-                            if(PrimaryWeapon->getName().find("lancer") != string::npos){ 
-                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
-                                break;
-                            }
-                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
-                        }
-                        break;
-                    case 2:
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            damage *= impulse();
-                            acceleration--;
-                            if(acceleration < 1) acceleration = 1;
-                            if(SecondaryWeapon->getName().find("lancer") != string::npos){ 
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
-                                break;
-                            }
-                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                        }
-                        break;
-                    case 3:
-                        if(PrimaryWeapon != nullptr){
-                            if (PrimaryWeapon->status()) {
-                                if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
-                                    damage += longweapon->shoot();
-                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            else {
+                                damage += PrimaryWeapon->getExdamage(); 
+                                damage *= impulse();
+                                acceleration--;
+                                if(acceleration < 1) acceleration = 1;
+                                if(PrimaryWeapon->getName().find("lancer") != string::npos){ 
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
                                 }
                                 else {
-                                    damage += PrimaryWeapon->getExdamage(); 
-                                    damage *= impulse();
-                                    acceleration--;
-                                    if(acceleration < 1) acceleration = 1;
-                                    if(PrimaryWeapon->getName().find("lancer") != string::npos){ 
-                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
-                                    }
-                                    else {
-                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
-                                    }
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
                                 }
                             }
                         }
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            damage *= impulse();
-                            acceleration--;
-                            if(acceleration < 1) acceleration = 1;
-                            if(SecondaryWeapon->getName().find("lancer") != string::npos){ 
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
-                                break;
-                            }
+                    }
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
                             SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
                         }
-                        break;
-                    default:
-                        break;
+                        damage += SecondaryWeapon->getExdamage(); 
+                        damage *= impulse();
+                        acceleration--;
+                        if(acceleration < 1) acceleration = 1;
+                        if(SecondaryWeapon->getName().find("lancer") != string::npos){ 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
+                            break;
+                        }
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                    break;
+                default:
+                    break;
             }
             damage = target.defense(damage);
-            target.setlife(-damage);
+            target.setLife(-damage);
             return damage;
         }
 };
@@ -859,7 +865,7 @@ class Warrior : public Player{
                     Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr) 
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor), lifeRef(life){}
 
-        void setlife(double newlife) override {
+        void setLife(double newlife) override {
             if(life < (life+newlife)) lifeRef = life+newlife;
             life += newlife;
             if (life < 0) life = 0;
@@ -925,8 +931,8 @@ class Warrior : public Player{
             // Armor actions
             if(armor != nullptr){
                 if (damage_sustained > 0 && armor->status_armor()) {
-                    damage_sustained -= armor->getResistence();
-                    armor->deterioration(armor->getResistence());
+                    damage_sustained -= armor->getResistance();
+                    armor->deterioration(armor->getResistance());
                 }
             }
             // Base Resistence
@@ -942,79 +948,78 @@ class Warrior : public Player{
             
             switch (weapon){
                 case 1:
-                        if(PrimaryWeapon == nullptr) break;
+                    if(PrimaryWeapon == nullptr) break;
+                    if (PrimaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += PrimaryWeapon->getExdamage(); 
+                        damage *= berserker();
+                        if(PrimaryWeapon->getName().find("Axe") != string::npos){ 
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
+                            break;
+                        }
+                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                    }
+                    break;
+                case 2:
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += SecondaryWeapon->getExdamage(); 
+                        damage *= berserker();
+                        if(SecondaryWeapon->getName().find("Axe") != string::npos){ 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
+                            break;
+                        }
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                    break;
+                case 3:
+                    if(PrimaryWeapon != nullptr){
                         if (PrimaryWeapon->status()) {
                             if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                 damage += longweapon->shoot();
                                 PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                break;
                             }
-                            damage += PrimaryWeapon->getExdamage(); 
-                            damage *= berserker();
-                            if(PrimaryWeapon->getName().find("Axe") != string::npos){ 
-                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
-                                break;
-                            }
-                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
-                        }
-                        break;
-                    case 2:
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            damage *= berserker();
-                            if(SecondaryWeapon->getName().find("Axe") != string::npos){ 
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
-                                break;
-                            }
-                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                        }
-                        break;
-
-                    case 3:
-                        if(PrimaryWeapon != nullptr){
-                            if (PrimaryWeapon->status()) {
-                                if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
-                                    damage += longweapon->shoot();
-                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            else {
+                                damage += PrimaryWeapon->getExdamage(); 
+                                damage *= berserker();
+                                if(PrimaryWeapon->getName().find("Axe") != string::npos){ 
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
                                 }
-                                else {
-                                    damage += PrimaryWeapon->getExdamage(); 
-                                    damage *= berserker();
-                                    if(PrimaryWeapon->getName().find("Axe") != string::npos){ 
-                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
-                                    }
-                                    else{
-                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
-                                    }
+                                else{
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
                                 }
                             }
                         }
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            damage *= berserker();
-                            if(SecondaryWeapon->getName().find("Axe") != string::npos){ 
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
-                                break;
-                            }
+                    }
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
                             SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
                         }
-                    default:
-                        break;
+                        damage += SecondaryWeapon->getExdamage(); 
+                        damage *= berserker();
+                        if(SecondaryWeapon->getName().find("Axe") != string::npos){ 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
+                            break;
+                        }
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                default:
+                    break;
             }
             damage = target.defense(damage);
-            target.setlife(-damage);
+            target.setLife(-damage);
             return damage;
         }
 };
@@ -1027,13 +1032,13 @@ class Cleric : public Player{
                     Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr) 
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor), faith(faith){}
 
-        void setlife(double newlife) override {
+        void setLife(double newlife) override {
             if(newlife > 0) newlife *= 2;
             life += newlife;
             if (life < 0) life = 0;
         }
         void healing(Player& target, int heal){ 
-            target.setlife(heal);
+            target.setLife(heal);
         }
 
         double defense(double damage_sustained, int weapon) {
@@ -1074,8 +1079,8 @@ class Cleric : public Player{
             // Armor actions
             if(armor != nullptr){
                 if (damage_sustained > 0 && armor->status_armor()) {
-                    damage_sustained -= armor->getResistence();
-                    armor->deterioration(armor->getResistence());
+                    damage_sustained -= armor->getResistance();
+                    armor->deterioration(armor->getResistance());
                 }
             }
             // Base Resistence
@@ -1091,58 +1096,57 @@ class Cleric : public Player{
             
             switch (weapon){
                 case 1:
-                        if(PrimaryWeapon == nullptr) break;
+                    if(PrimaryWeapon == nullptr) break;
+                    if (PrimaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += PrimaryWeapon->getExdamage(); 
+                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                    }
+                    break;
+                case 2:
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += SecondaryWeapon->getExdamage(); 
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                    break;
+                case 3:
+                    if(PrimaryWeapon != nullptr){
                         if (PrimaryWeapon->status()) {
                             if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                 damage += longweapon->shoot();
                                 PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                break;
                             }
-                            damage += PrimaryWeapon->getExdamage(); 
-                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                            else {
+                                damage += PrimaryWeapon->getExdamage(); 
+                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                            }
                         }
-                        break;
-                    case 2:
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
+                    }
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
                             SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
                         }
-                        break;
-
-                    case 3:
-                        if(PrimaryWeapon != nullptr){
-                            if (PrimaryWeapon->status()) {
-                                if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
-                                    damage += longweapon->shoot();
-                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
-                                }
-                                else {
-                                    damage += PrimaryWeapon->getExdamage(); 
-                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
-                                }
-                            }
-                        }
-                        if(SecondaryWeapon == nullptr) break;
-                        if (SecondaryWeapon->status()) {
-                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
-                                damage += longweapon->shoot();
-                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
-                                break;
-                            }
-                            damage += SecondaryWeapon->getExdamage(); 
-                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense());
-                        }
-                    default:
-                        break;
+                        damage += SecondaryWeapon->getExdamage(); 
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense());
+                    }
+                default:
+                    break;
             }
             damage = target.defense(damage);
-            target.setlife(-damage);
+            target.setLife(-damage);
             return damage;
         }
 };

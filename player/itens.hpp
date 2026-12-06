@@ -20,7 +20,7 @@ class Itens{
         const string& getName(){ 
             return name; 
         }
-        const double getResistence(){ 
+        const double getResistance(){ 
             return resistance; 
         }
         const double getWeight(){ 
@@ -77,7 +77,7 @@ class Equipment : public Itens{
         const double getExdamage(){ 
             return exdamage; 
         }
-        const double getResistence(){ 
+        const double getResistance(){ 
             return resistance; 
         }
         const double getExdefense(){ 
