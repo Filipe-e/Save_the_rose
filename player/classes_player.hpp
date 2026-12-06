@@ -252,7 +252,7 @@ class Archer : public Player{
                         }
                         break;
                     case 3:
-                        if(PrimaryWeapon == nullptr){
+                        if(PrimaryWeapon != nullptr){
                             if (PrimaryWeapon->status()) {
                                 PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
                                 if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
@@ -459,7 +459,7 @@ class Knight : public Player{
                         }
                         break;
                     case 3:
-                        if(PrimaryWeapon == nullptr){
+                        if(PrimaryWeapon != nullptr){
                             if (PrimaryWeapon->status()) {
                                 if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                     damage += longweapon->shoot();
@@ -631,7 +631,7 @@ class Murder : public Player{
                         }
                         break;
                     case 3:
-                        if(PrimaryWeapon == nullptr){
+                        if(PrimaryWeapon != nullptr){
                             if (PrimaryWeapon->status()) {
                                 if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                     damage += longweapon->shoot();
@@ -804,7 +804,7 @@ class Spearman : public Player{
                         }
                         break;
                     case 3:
-                        if(PrimaryWeapon == nullptr){
+                        if(PrimaryWeapon != nullptr){
                             if (PrimaryWeapon->status()) {
                                 if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
                                     damage += longweapon->shoot();
@@ -944,6 +944,11 @@ class Warrior : public Player{
                 case 1:
                         if(PrimaryWeapon == nullptr) break;
                         if (PrimaryWeapon->status()) {
+                            if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                                damage += longweapon->shoot();
+                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                                break;
+                            }
                             damage += PrimaryWeapon->getExdamage(); 
                             damage *= berserker();
                             if(PrimaryWeapon->getName().find("Axe") != string::npos){ 
@@ -956,6 +961,11 @@ class Warrior : public Player{
                     case 2:
                         if(SecondaryWeapon == nullptr) break;
                         if (SecondaryWeapon->status()) {
+                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                                damage += longweapon->shoot();
+                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                                break;
+                            }
                             damage += SecondaryWeapon->getExdamage(); 
                             damage *= berserker();
                             if(SecondaryWeapon->getName().find("Axe") != string::npos){ 
@@ -965,6 +975,41 @@ class Warrior : public Player{
                             SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
                         }
                         break;
+
+                    case 3:
+                        if(PrimaryWeapon != nullptr){
+                            if (PrimaryWeapon->status()) {
+                                if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                                    damage += longweapon->shoot();
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                                }
+                                else {
+                                    damage += PrimaryWeapon->getExdamage(); 
+                                    damage *= berserker();
+                                    if(PrimaryWeapon->getName().find("Axe") != string::npos){ 
+                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense()/2);
+                                    }
+                                    else{
+                                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                                    }
+                                }
+                            }
+                        }
+                        if(SecondaryWeapon == nullptr) break;
+                        if (SecondaryWeapon->status()) {
+                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                                damage += longweapon->shoot();
+                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                                break;
+                            }
+                            damage += SecondaryWeapon->getExdamage(); 
+                            damage *= berserker();
+                            if(SecondaryWeapon->getName().find("Axe") != string::npos){ 
+                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense()/2);
+                                break;
+                            }
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                        }
                     default:
                         break;
             }
@@ -1048,6 +1093,11 @@ class Cleric : public Player{
                 case 1:
                         if(PrimaryWeapon == nullptr) break;
                         if (PrimaryWeapon->status()) {
+                            if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                                damage += longweapon->shoot();
+                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                                break;
+                            }
                             damage += PrimaryWeapon->getExdamage(); 
                             PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
                         }
@@ -1055,10 +1105,39 @@ class Cleric : public Player{
                     case 2:
                         if(SecondaryWeapon == nullptr) break;
                         if (SecondaryWeapon->status()) {
+                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                                damage += longweapon->shoot();
+                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                                break;
+                            }
                             damage += SecondaryWeapon->getExdamage(); 
                             SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
                         }
                         break;
+
+                    case 3:
+                        if(PrimaryWeapon != nullptr){
+                            if (PrimaryWeapon->status()) {
+                                if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                                    damage += longweapon->shoot();
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                                }
+                                else {
+                                    damage += PrimaryWeapon->getExdamage(); 
+                                    PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                                }
+                            }
+                        }
+                        if(SecondaryWeapon == nullptr) break;
+                        if (SecondaryWeapon->status()) {
+                            if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                                damage += longweapon->shoot();
+                                SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                                break;
+                            }
+                            damage += SecondaryWeapon->getExdamage(); 
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense());
+                        }
                     default:
                         break;
             }
