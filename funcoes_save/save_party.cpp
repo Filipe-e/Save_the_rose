@@ -35,9 +35,36 @@ void savePlayerInventory(Player &player, string partyMember)
     if (itens != nullptr) {
         fprintf(file, "%d\n", itens->size());
         for (size_t i = 0; i < itens->size(); ++i) {
+            int id = itens->at(i).getId();
+            fprintf(file, "%d\n", itens->at(i).getId());
             fprintf(file, "%s\n", itens->at(i).getName().c_str());
             fprintf(file, "%lf\n", itens->at(i).getResistance());
             fprintf(file, "%lf\n", itens->at(i).getWeight());
+            
+            switch (id) {
+                case 1: // Armor
+                    if (Armor *armor = dynamic_cast<Armor*>(&itens->at(i))) {
+                        fprintf(file, "%lf\n", armor->getDefenseResistense());
+                    }
+                    break;
+                case 2: // Equipment
+                    if (Equipment *equipment = dynamic_cast<Equipment*>(&itens->at(i))) {
+                        fprintf(file, "%lf\n", equipment->getRange());
+                        fprintf(file, "%lf\n", equipment->getExdamage());
+                        fprintf(file, "%lf\n", equipment->getExdefense());
+                    }
+                    break;
+                case 3: // LongRange
+                    if (LongRange *longRange = dynamic_cast<LongRange*>(&itens->at(i))) {
+                        fprintf(file, "%lf\n", longRange->getRange());
+                        fprintf(file, "%lf\n", longRange->getExdamage());
+                        fprintf(file, "%lf\n", longRange->getExdefense());
+                        fprintf(file, "%d\n", longRange->getCargo());
+                    }
+                    break;
+                default:
+                    break;
+            }
         }
     } else {
         fprintf(file, "null\n");
@@ -58,6 +85,8 @@ void saveWeapon(Equipment *weapon, string currentWeapon, string partyMember)
     }
 
     if (weapon != nullptr) {
+        fprintf(file, "%d\n", weapon->getId());
+        fprintf(file, "%d\n", weapon->getIdWeapon());
         fprintf(file, "%s\n", weapon->getName().c_str());
         fprintf(file, "%lf\n", weapon->getResistance());
         fprintf(file, "%lf\n", weapon->getWeight());
@@ -85,6 +114,7 @@ void saveArmor(Armor *armor, string partyMember)
     }
 
     if (armor != nullptr) {
+        fprintf(file, "%d\n", armor->getId());
         fprintf(file, "%s\n", armor->getName().c_str());
         fprintf(file, "%lf\n", armor->getResistance());
         fprintf(file, "%lf\n", armor->getWeight());

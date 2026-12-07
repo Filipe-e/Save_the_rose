@@ -77,6 +77,15 @@ class Player{
             resistance = newresistance; 
         }
 
+        void equipPrimaryWeapon(Equipment* newPrimaryWeapon){
+            PrimaryWeapon = newPrimaryWeapon;
+        }
+        void equipSecondaryWeapon(Equipment* newSecondaryWeapon){
+            SecondaryWeapon = newSecondaryWeapon;
+        }
+        void equipArmor(Armor* newArmor){
+            armor = newArmor;
+        }
 
         bool state(){
             return life > 0; 

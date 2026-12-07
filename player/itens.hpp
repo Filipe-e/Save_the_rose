@@ -9,12 +9,11 @@ using namespace std;
 
 class Itens{
     protected:
-        int id;
         string name;
         double resistance;
         double weight;
     public:
-        Itens(string name, double resistance, double weight) : name(name), resistance(resistance), weight(weight), id(0){}
+        Itens(string name, double resistance, double weight) : name(name), resistance(resistance), weight(weight){}
     
         virtual ~Itens(){}
 
@@ -28,7 +27,7 @@ class Itens{
             return weight; 
         }
         const int getId(){ 
-            return id; 
+            return 0; 
         }
 
         void deterioration(double deterioration_up) {
@@ -49,16 +48,17 @@ class Itens{
 // ___ Implementação: Amor ___
 class Armor : public Itens{
     private:
-        int id;
         double defenseResistense;
 
     public:
         Armor(string name, double resistance, double weight, double defenseResistense = 0.0) 
-            : Itens(name, resistance, weight), defenseResistense(defenseResistense), id(1){}
+            : Itens(name, resistance, weight), defenseResistense(defenseResistense){}
         const double getDefenseResistense(){ 
             return defenseResistense; 
         }
-        
+        const int getId(){ 
+            return 1; 
+        }
         bool status_armor(){ 
             return resistance > 0; 
         }
@@ -68,17 +68,19 @@ class Armor : public Itens{
 // ___ Implementação: Equipment ___
 class Equipment : public Itens{
     protected:
-        int id;
         double range;
         double exdamage;
         double exdefense;
     
     public:
         Equipment(string name="\0", double exdamage=0.0, double exdefense=0.0, double resistance=0.0, double weight=0.0, double range=1)
-            : Itens(name, resistance, weight), range(range), exdamage(exdamage), exdefense(exdefense), id(2){}
+            : Itens(name, resistance, weight), range(range), exdamage(exdamage), exdefense(exdefense){}
 
         const string& getName(){ 
             return name; 
+        }
+        const int getId(){ 
+            return 2; 
         }
         const double getExdamage(){ 
             return exdamage; 
@@ -92,17 +94,17 @@ class Equipment : public Itens{
         const double getRange(){ 
             return range; 
         }
+        virtual const int getIdWeapon() = 0;
 };
 
 // ___ Implementação: long_range ___
 class LongRange : public Equipment{
     protected:
-        int id;
         int cargo;
 
     public:
         LongRange(string name, double exdamage, double exdefense, double resistance, double weight, double range, int cargo)
-            : Equipment(name, exdamage, exdefense, resistance, weight, range), cargo(cargo), id(3) {}
+            : Equipment(name, exdamage, exdefense, resistance, weight, range), cargo(cargo){}
 
         const double getRange(){ 
             return range; 
@@ -110,7 +112,9 @@ class LongRange : public Equipment{
         const int getCargo(){ 
             return cargo; 
         }
-
+        const int getId(){ 
+            return 3; 
+        }
         void recharge(int cargo){
             this->cargo += cargo;
         }
@@ -131,27 +135,29 @@ class LongRange : public Equipment{
 
 // ___ Implementação: long_range Waepons ___ 
 class Bow : public LongRange{
-    private:
-        int id_weapon;
     public:
         Bow(string name, double exdamage, double exdefense, double resistance, double weight, double range, int cargo)
-            : LongRange(name, exdamage, exdefense, resistance, weight, range, cargo), id_weapon(0){}
+            : LongRange(name, exdamage, exdefense, resistance, weight, range, cargo){}
 
         void img(){
             bow();
+        }
+        const int getIdWeapon(){ 
+            return 0; 
         }
         
 };
 
 class Crossbow : public LongRange{
-    private:
-        int id_weapon;
     public:
         Crossbow(string name, double exdamage, double exdefense, double resistance, double weight, double range, int cargo)
-            : LongRange(name, exdamage, exdefense, resistance, weight, range, cargo), id_weapon(1){}
+            : LongRange(name, exdamage, exdefense, resistance, weight, range, cargo){}
 
         void img(){
             crossbow();
+        }
+        const int getIdWeapon(){ 
+            return 1; 
         }
         
 };
@@ -167,6 +173,9 @@ class SquareShield : public Equipment{
         void img(){
             qshield();
         }
+        const int getIdWeapon(){ 
+            return 2; 
+        }
         
         
 };
@@ -178,6 +187,9 @@ class Shield : public Equipment{
     
         void img(){
             vshield();
+        }
+        const int getIdWeapon(){ 
+            return 3; 
         }
         
         
@@ -192,6 +204,9 @@ class LongSword : public Equipment{
         void img(){
             sdsword();
         }
+        const int getIdWeapon(){ 
+            return 4; 
+        }
         
         
 };
@@ -203,6 +218,9 @@ class Daggers : public Equipment{
     
         void img(){
             sdaggers();
+        }
+        const int getIdWeapon(){ 
+            return 5; 
         }
         
         
@@ -218,6 +236,9 @@ class SimpleAxe : public Equipment{
         void img(){
             oneaxe();
         }
+        const int getIdWeapon(){ 
+            return 6; 
+        }
         
         
 };
@@ -230,7 +251,10 @@ class DoubleAxe : public Equipment{
         void img(){
             daxe();
         }
-        
+        const int getIdWeapon(){ 
+            return 7; 
+        }
+
         
 };
 
@@ -243,6 +267,9 @@ class Hammer : public Equipment{
         void img(){
             hammer();
         }
+        const int getIdWeapon(){ 
+            return 8; 
+        }
         
         
 };
@@ -254,6 +281,9 @@ class Lancer : public Equipment{
     
         void img(){
             slancer();
+        }
+        const int getIdWeapon(){ 
+            return 9; 
         }
         
         
