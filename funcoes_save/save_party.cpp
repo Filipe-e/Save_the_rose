@@ -74,7 +74,7 @@ void savePlayerInventory(Player &player, string partyMember)
     fclose(file);
 }
 
-void saveWeapon(Equipment *weapon, string currentWeapon, string partyMember)
+void saveWeapon(Equipment &weapon, string currentWeapon, string partyMember)
 {
     string filePath = "./save/" + partyMember + "/" + currentWeapon + ".txt";
     FILE *file = fopen(filePath.c_str(), "w");
@@ -84,26 +84,22 @@ void saveWeapon(Equipment *weapon, string currentWeapon, string partyMember)
         return;
     }
 
-    if (weapon != nullptr) {
-        fprintf(file, "%d\n", weapon->getId());
-        fprintf(file, "%d\n", weapon->getIdWeapon());
-        fprintf(file, "%s\n", weapon->getName().c_str());
-        fprintf(file, "%lf\n", weapon->getResistance());
-        fprintf(file, "%lf\n", weapon->getWeight());
-        fprintf(file, "%lf\n", weapon->getRange());
-        fprintf(file, "%lf\n", weapon->getExdamage());
-        fprintf(file, "%lf\n", weapon->getExdefense());
-        if(LongRange *longweapon = dynamic_cast<LongRange*>(weapon)) {
-            fprintf(file, "%d\n", longweapon->getCargo());
-        }
-    } else {
-        fprintf(file, "null\n");
+    fprintf(file, "%d\n", weapon.getId());
+    fprintf(file, "%d\n", weapon.getIdWeapon());
+    fprintf(file, "%s\n", weapon.getName().c_str());
+    fprintf(file, "%lf\n", weapon.getResistance());
+    fprintf(file, "%lf\n", weapon.getWeight());
+    fprintf(file, "%lf\n", weapon.getRange());
+    fprintf(file, "%lf\n", weapon.getExdamage());
+    fprintf(file, "%lf\n", weapon.getExdefense());
+    if(LongRange *longweapon = dynamic_cast<LongRange*>(&weapon)) {
+        fprintf(file, "%d\n", longweapon->getCargo());
     }
 
     fclose(file);
 }
 
-void saveArmor(Armor *armor, string partyMember)
+void saveArmor(Armor &armor, string partyMember)
 {
     string filePath = "./save/" + partyMember + "/armor.txt";
     FILE *file = fopen(filePath.c_str(), "w");
@@ -113,15 +109,11 @@ void saveArmor(Armor *armor, string partyMember)
         return;
     }
 
-    if (armor != nullptr) {
-        fprintf(file, "%d\n", armor->getId());
-        fprintf(file, "%s\n", armor->getName().c_str());
-        fprintf(file, "%lf\n", armor->getResistance());
-        fprintf(file, "%lf\n", armor->getWeight());
-        fprintf(file, "%lf\n", armor->getDefenseResistense());
-    } else {
-        fprintf(file, "null\n");
-    }
+    fprintf(file, "%d\n", armor.getId());
+    fprintf(file, "%s\n", armor.getName().c_str());
+    fprintf(file, "%lf\n", armor.getResistance());
+    fprintf(file, "%lf\n", armor.getWeight());
+    fprintf(file, "%lf\n", armor.getDefenseResistense());    
 
     fclose(file);
 }

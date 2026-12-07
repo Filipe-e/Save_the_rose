@@ -1,6 +1,9 @@
-#include "./screens/screensWeapons.hpp"
 #include "./player/classes_player.hpp"
 #include "./player/itens.hpp"
+#include <iostream>
+#include "./funcoes_save/save_party.hpp"
+
+using namespace std;
 
 int main(){
     vector<Player*> players; 
@@ -9,4 +12,10 @@ int main(){
     players.push_back(&archer);
 
     cout << "Primary Weapon ID: " << archer.getPrimaryWeapon()->getId() << endl;
+
+    savePlayer(*players.at(0), "player");
+    savePlayerInventory(*players.at(0), "player");
+    saveWeapon(*(players.at(0)->getPrimaryWeapon()), "primary_weapon", "player");
+    saveWeapon(*(players.at(0)->getSecondaryWeapon()), "secondary_weapon", "player");
+    saveArmor(*(players.at(0)->getArmor()), "player");
 }
