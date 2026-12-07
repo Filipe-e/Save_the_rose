@@ -52,14 +52,14 @@ class Player{
         const int getCoins(){
             return coins; 
         }
-        const Equipment getPrimaryWeapon(){
-            return *PrimaryWeapon;
+        Equipment *getPrimaryWeapon(){
+            return PrimaryWeapon;
         }
-        const Equipment getSecondaryWeapon(){
-            return *SecondaryWeapon;
+        Equipment *getSecondaryWeapon(){
+            return SecondaryWeapon;
         }
-        const Armor getArmor(){
-            return *armor;
+        Armor *getArmor(){
+            return armor;
         }
         vector<Itens>* getItens(){
             return itens;

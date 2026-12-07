@@ -1,8 +1,9 @@
 #include "save_party.hpp"
 
-void savePlayer(Player &player)
+void savePlayer(Player &player, string partyMember)
 {
-    FILE *file = fopen("player.txt", "w");
+    string filePath = "./save/" + partyMember + "/atributes" + ".txt";
+    FILE *file = fopen(filePath.c_str(), "w");
 
     if (file == NULL) {
         cout << "Erro ao abrir o arquivo de salvamento!" << endl;
@@ -19,60 +20,14 @@ void savePlayer(Player &player)
     fclose(file);
 }
 
-void savePlayerInventory(Player &player)
+void savePlayerInventory(Player &player, string partyMember)
 {
-    FILE *file = fopen("inventory.txt", "w");
+    string filePath = "./save/" + partyMember + "/inventory.txt";
+    FILE *file = fopen(filePath.c_str(), "w");
 
     if (file == NULL) {
         cout << "Erro ao abrir o arquivo de salvamento!" << endl;
         return;
-    }
-
-    //salva primary weapon
-    Equipment* primaryWeapon = player.getPrimaryWeapon();
-    if (primaryWeapon != nullptr) {
-        fprintf(file, "%s\n", primaryWeapon->getName().c_str());
-        fprintf(file, "%lf\n", primaryWeapon->getResistance());
-        fprintf(file, "%lf\n", primaryWeapon->getWeight());
-        fprintf(file, "%lf\n", primaryWeapon->getRange());
-        fprintf(file, "%lf\n", primaryWeapon->getExdamage());
-        fprintf(file, "%lf\n", primaryWeapon->getExdefense());
-        if(LongRange *longweapon = dynamic_cast<LongRange*>(primaryWeapon)) {
-            fprintf(file, "%d\n", longweapon->getCargo());
-        } else {
-            fprintf(file, "0\n");
-        }
-    } else {
-        fprintf(file, "null\n");
-    }
-
-    //salva secondary weapon
-    Equipment* secondaryWeapon = player.getSecondaryWeapon();
-    if (secondaryWeapon != nullptr) {
-        fprintf(file, "%s\n", secondaryWeapon->getName().c_str());
-        fprintf(file, "%lf\n", secondaryWeapon->getResistance());
-        fprintf(file, "%lf\n", secondaryWeapon->getWeight());
-        fprintf(file, "%lf\n", secondaryWeapon->getRange());
-        fprintf(file, "%lf\n", secondaryWeapon->getExdamage());
-        fprintf(file, "%lf\n", secondaryWeapon->getExdefense());
-        if(LongRange *longweapon = dynamic_cast<LongRange*>(secondaryWeapon)) {
-            fprintf(file, "%d\n", longweapon->getCargo());
-        } else {
-            fprintf(file, "0\n");
-        }
-    } else {
-        fprintf(file, "null\n");
-    }
-
-    //salva armor
-    Armor* armor = player.getArmor();
-    if (armor != nullptr) {
-        fprintf(file, "%s\n", armor->getName().c_str());
-        fprintf(file, "%lf\n", armor->getResistance());
-        fprintf(file, "%lf\n", armor->getWeight());
-        fprintf(file, "%lf\n", armor->getDefenseResistense());
-    } else {
-        fprintf(file, "null\n");
     }
        
     //salva itens
@@ -85,9 +40,58 @@ void savePlayerInventory(Player &player)
             fprintf(file, "%lf\n", itens->at(i).getWeight());
         }
     } else {
-        fprintf(file, "0\n");
+        fprintf(file, "null\n");
     }
     itens->clear();
+
+    fclose(file);
+}
+
+void saveWeapon(Equipment *weapon, string currentWeapon, string partyMember)
+{
+    string filePath = "./save/" + partyMember + "/" + currentWeapon + ".txt";
+    FILE *file = fopen(filePath.c_str(), "w");
+
+    if (file == NULL) {
+        cout << "Erro ao abrir o arquivo de salvamento!" << endl;
+        return;
+    }
+
+    if (weapon != nullptr) {
+        fprintf(file, "%s\n", weapon->getName().c_str());
+        fprintf(file, "%lf\n", weapon->getResistance());
+        fprintf(file, "%lf\n", weapon->getWeight());
+        fprintf(file, "%lf\n", weapon->getRange());
+        fprintf(file, "%lf\n", weapon->getExdamage());
+        fprintf(file, "%lf\n", weapon->getExdefense());
+        if(LongRange *longweapon = dynamic_cast<LongRange*>(weapon)) {
+            fprintf(file, "%d\n", longweapon->getCargo());
+        }
+    } else {
+        fprintf(file, "null\n");
+    }
+
+    fclose(file);
+}
+
+void saveArmor(Armor *armor, string partyMember)
+{
+    string filePath = "./save/" + partyMember + "/armor.txt";
+    FILE *file = fopen(filePath.c_str(), "w");
+
+    if (file == NULL) {
+        cout << "Erro ao abrir o arquivo de salvamento!" << endl;
+        return;
+    }
+
+    if (armor != nullptr) {
+        fprintf(file, "%s\n", armor->getName().c_str());
+        fprintf(file, "%lf\n", armor->getResistance());
+        fprintf(file, "%lf\n", armor->getWeight());
+        fprintf(file, "%lf\n", armor->getDefenseResistense());
+    } else {
+        fprintf(file, "null\n");
+    }
 
     fclose(file);
 }
