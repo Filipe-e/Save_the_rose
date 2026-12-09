@@ -51,14 +51,12 @@ void savePlayer(Player &player, string partyMember)
 //                    break;
 //                case 2: // Equipment
 //                    if (Equipment *equipment = dynamic_cast<Equipment*>(itens->at(i))) {
-//                        fprintf(file, "%lf\n", equipment->getIdWeapon());
+//                        fprintf(file, "%ld\n", equipment->getIdWeapon());
 //                        fprintf(file, "%lf\n", equipment->getRange());
 //                        fprintf(file, "%lf\n", equipment->getExdamage());
 //                        fprintf(file, "%lf\n", equipment->getExdefense());
-//                        if(equipment->getIdWeapon() == 0 || equipment->getIdWeapon() == 1) {
-//                            if (LongRange *longRange = dynamic_cast<LongRange*>(equipment)) {
-//                                fprintf(file, "%d\n", longRange->getCargo());
-//                            }
+//                        if (LongRange *longRange = dynamic_cast<LongRange*>(equipment)) {
+//                            fprintf(file, "%d\n", longRange->getCargo());
 //                        }
 //                    }
 //                    break;

@@ -26,7 +26,7 @@ class Itens{
         const double getWeight(){ 
             return weight; 
         }
-        const int getId(){ 
+        virtual const int getId(){ 
             return 0; 
         }
 
@@ -42,7 +42,6 @@ class Itens{
         bool status(){ 
             return resistance > 0;
         }
-
 };
 
 // ___ Implementação: Amor ___
@@ -62,7 +61,6 @@ class Armor : public Itens{
         bool status_armor(){ 
             return resistance > 0; 
         }
-
 };
 
 // ___ Implementação: Equipment ___
@@ -94,6 +92,7 @@ class Equipment : public Itens{
         const double getRange(){ 
             return range; 
         }
+
         virtual const int getIdWeapon() = 0;
 };
 
@@ -128,7 +127,6 @@ class LongRange : public Equipment{
             }
             return 0;
         }
-        
 };
 
 // ___ Implementação: long_range Waepons ___ 
@@ -141,7 +139,7 @@ class Bow : public LongRange{
             bow();
         }
         const int getIdWeapon(){ 
-            return 0; 
+            return 10; 
         }
         
 };

@@ -10,8 +10,6 @@ Player* loadPlayer(string partyMember)
         return nullptr;
     }
 
-    Player *player = new Player();
-
     string name;
     getline(file, name);
     if (name.length() < 1) {
@@ -29,6 +27,8 @@ Player* loadPlayer(string partyMember)
     file >> resistance;
     file >> weight;
     file >> coins;
+
+    Player *player = new Player(name, life, baseDamage, resistance, weight, coins, nullptr, nullptr, nullptr, nullptr);
 
     return player;
 }
@@ -52,7 +52,9 @@ Player* loadPlayer(string partyMember)
 //    int size = stoi(verificacao);
 //    vector<Itens*>* itens = new vector<Itens*>();
 //
-//    for (size_t i = 0; i < size; ++i) {
+//    cout << "tamanho do inventário: " << size << endl;
+//
+//    for (size_t i = 0; i < size; i++) {
 //        int id;
 //        string name;
 //        double resistance;
@@ -89,14 +91,6 @@ Player* loadPlayer(string partyMember)
 //                file >> exdefense;
 //
 //                switch (idWeapon) {
-//                    case 0: {
-//                        int cargo;
-//                        file >> cargo;
-//                        Bow *bow = new Bow(name, exdamage, exdefense, resistance, weight, range, cargo);
-//                        itens->push_back(bow);
-//                    }
-//                    break;
-//
 //                    case 1: {
 //                        int cargo;
 //                        file >> cargo;
@@ -143,6 +137,14 @@ Player* loadPlayer(string partyMember)
 //                        Lancer *lancer = new Lancer(name, exdamage, exdefense, resistance, weight, range);
 //                        itens->push_back(lancer);
 //                    }
+//
+//                    case 10: {
+//                        int cargo;
+//                        file >> cargo;
+//                        Bow *bow = new Bow(name, exdamage, exdefense, resistance, weight, range, cargo);
+//                        itens->push_back(bow);
+//                    }
+//                    break;
 //                
 //                    default:
 //                        break;
@@ -151,6 +153,8 @@ Player* loadPlayer(string partyMember)
 //            }
 //        }
 //    }
+//
+//    cout << "tamanho do inventário: " << itens->size() << endl;
 //
 //    return itens;
 //}
@@ -190,7 +194,7 @@ Equipment* loadWeapon(string currentWeapon, string partyMember)
     file >> exdefense;
 
     switch (idWeapon) {
-        case 0: {
+        case 10: {
             int cargo;
             file >> cargo;
 
