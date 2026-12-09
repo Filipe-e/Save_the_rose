@@ -69,7 +69,10 @@ class Player{
             life += newlife;
             if (life < 0) life = 0;
         }
-
+        void setcoin(int coin){
+            coins += coin;
+            if(coins < 0) coins = 0;
+        }
         void setDamage(double newdamage){ 
             baseDamage = newdamage; 
         }
@@ -90,7 +93,7 @@ class Player{
         bool state(){
             return life > 0; 
         }
-
+        
         virtual double defense(double damage_sustained) {
             damage_sustained -= resistance;
             if(damage_sustained < 0 ) return 0;
@@ -1159,6 +1162,173 @@ class Cleric : public Player{
             return damage;
         }
 };
+
+
+class Goblin : public Player{
+    private:
+        double liferef;
+    public:
+        Goblin(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2,  int coins = 0, double faith = 1,
+                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr) 
+            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor, itens), liferef(life){}
+
+
+        void steal(Player& target){ 
+            int coin = target.getCoins() / 4;
+            target.setLife(-coin);
+        }
+        bool runAway(){ 
+            if(life < (liferef/2)) return ((rand() % 10) == 1);
+            return false;
+        }
+
+        double defense(double damage_sustained, int weapon) {
+            // try defense
+            switch (weapon){
+                case 1:
+                    if(PrimaryWeapon == nullptr) break;
+                    if (PrimaryWeapon->status()) {
+                        damage_sustained -= PrimaryWeapon->getExdefense();    
+                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                    }
+                    break;
+                case 2:
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        damage_sustained -= SecondaryWeapon->getExdefense();
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense());
+                        
+                    }
+                    break;
+                case 3:
+                    if(PrimaryWeapon != nullptr){
+                        if (PrimaryWeapon->status()) {
+                            damage_sustained -= PrimaryWeapon->getExdefense();
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());   
+                        }
+                    }
+                    if(SecondaryWeapon == nullptr) break;
+                        if(SecondaryWeapon->status()){
+                            damage_sustained -= SecondaryWeapon->getExdefense();
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense());
+                    }
+                    break;
+                default:
+                    break;
+            }
+            
+            // Armor actions
+            if(armor != nullptr){
+                if (damage_sustained > 0 && armor->status_armor()) {
+                    damage_sustained -= armor->getResistance();
+                    armor->deterioration(armor->getResistance());
+                }
+            }
+            // Base Resistence
+            if (damage_sustained > 0) {
+                damage_sustained -= resistance;
+                if (damage_sustained > 0) return damage_sustained;
+            }
+            return 0;
+        }
+
+        double attack(Player& target, int weapon) {
+            double damage = baseDamage;
+            
+            switch (weapon){
+                case 1:
+                    if(PrimaryWeapon == nullptr) break;
+                    if (PrimaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += PrimaryWeapon->getExdamage(); 
+                        PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                    }
+                    break;
+                case 2:
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += SecondaryWeapon->getExdamage(); 
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                    }
+                    break;
+                case 3:
+                    if(PrimaryWeapon != nullptr){
+                        if (PrimaryWeapon->status()) {
+                            if(LongRange *longweapon = dynamic_cast<LongRange*>(PrimaryWeapon)){ 
+                                damage += longweapon->shoot();
+                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdamage());
+                            }
+                            else {
+                                damage += PrimaryWeapon->getExdamage(); 
+                                PrimaryWeapon->deterioration(PrimaryWeapon->getExdefense());
+                            }
+                        }
+                    }
+                    if(SecondaryWeapon == nullptr) break;
+                    if (SecondaryWeapon->status()) {
+                        if(LongRange *longweapon = dynamic_cast<LongRange*>(SecondaryWeapon)){ 
+                            damage += longweapon->shoot();
+                            SecondaryWeapon->deterioration(SecondaryWeapon->getExdamage());
+                            break;
+                        }
+                        damage += SecondaryWeapon->getExdamage(); 
+                        SecondaryWeapon->deterioration(SecondaryWeapon->getExdefense());
+                    }
+                default:
+                    break;
+            }
+            damage = target.defense(damage);
+            target.setLife(-damage);
+            return damage;
+        }
+};
+
+
+class Dagron{
+    private:
+        string name;
+        double life;
+        double baseDamage;
+        double firepower;
+        double resistance;
+        int weight;
+        int coins;
+    public:
+        Dagron(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2) 
+            : name(name), life(life), baseDamage(baseDamage), resistance(resistance), weight(weight){}
+
+        double defense(double damage_sustained) {
+            // Base Resistence
+            if (damage_sustained > 0) {
+                damage_sustained -= resistance;
+                if (damage_sustained > 0) return damage_sustained;
+            }
+            return 0;
+        }
+
+        double attack(Player& target) {
+            double damage = baseDamage;
+            damage = target.defense(damage);
+            target.setLife(-damage);
+            return damage;
+        }
+
+        double fireball(){
+            if((rand() % 2) == 1) return firepower;
+        }
+};
+
+
+
 
 
 #endif
