@@ -7,8 +7,13 @@ using namespace std;
 
 int main(){
     vector<Player*> players; 
+    vector<Itens*> itens;
 
-    Archer archer("legolas", 222, 2, 52, 2, 555, new Bow("Bow", 15, 5, 10, 2, 50, 20), new Crossbow("Crossbow", 222, 222, 222, 222, 222, 222), new Armor("Leather Armor", 20, 5), nullptr);
+    itens.push_back(new Bow("Bow", 15, 5, 10, 2, 50, 20));
+    itens.push_back(new Crossbow("Crossbow", 222, 222, 222, 222, 222, 222));
+    itens.push_back(new LongSword("Long Sword", 222, 222, 222, 222, 222));
+
+    Archer archer("legolas", 222, 2, 52, 2, 555, new Bow("Bow", 15, 5, 10, 2, 50, 20), new Crossbow("Crossbow", 222, 222, 222, 222, 222, 222), new Armor("Leather Armor", 20, 5), &itens);
     players.push_back(&archer);
 
     cout << "Primary Weapon ID: " << archer.getPrimaryWeapon()->getId() << endl;
