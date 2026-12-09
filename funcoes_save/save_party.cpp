@@ -7,6 +7,7 @@ void savePlayer(Player &player, string partyMember)
 
     if (file == NULL) {
         cout << "Erro ao abrir o arquivo de salvamento!" << endl;
+        fclose(file);
         return;
     }
 
@@ -50,17 +51,15 @@ void savePlayerInventory(Player &player, string partyMember)
                     break;
                 case 2: // Equipment
                     if (Equipment *equipment = dynamic_cast<Equipment*>(itens->at(i))) {
+                        fprintf(file, "%lf\n", equipment->getIdWeapon());
                         fprintf(file, "%lf\n", equipment->getRange());
                         fprintf(file, "%lf\n", equipment->getExdamage());
                         fprintf(file, "%lf\n", equipment->getExdefense());
-                    }
-                    break;
-                case 3: // LongRange
-                    if (LongRange *longRange = dynamic_cast<LongRange*>(itens->at(i))) {
-                        fprintf(file, "%lf\n", longRange->getRange());
-                        fprintf(file, "%lf\n", longRange->getExdamage());
-                        fprintf(file, "%lf\n", longRange->getExdefense());
-                        fprintf(file, "%d\n", longRange->getCargo());
+                        if(equipment->getIdWeapon() == 0 || equipment->getIdWeapon() == 1) {
+                            if (LongRange *longRange = dynamic_cast<LongRange*>(equipment)) {
+                                fprintf(file, "%d\n", longRange->getCargo());
+                            }
+                        }
                     }
                     break;
                 default:
@@ -86,6 +85,12 @@ void saveWeapon(Equipment *weapon, string currentWeapon, string partyMember)
         return;
     }
 
+    if (weapon == nullptr) {
+        fprintf(file, "null\n");
+        fclose(file);
+        return;
+    }
+
     fprintf(file, "%d\n", weapon->getId());
     fprintf(file, "%d\n", weapon->getIdWeapon());
     fprintf(file, "%s\n", weapon->getName().c_str());
@@ -108,6 +113,12 @@ void saveArmor(Armor *armor, string partyMember)
 
     if (file == NULL) {
         cout << "Erro ao abrir o arquivo de salvamento!" << endl;
+        return;
+    }
+
+    if (armor == nullptr) {
+        fprintf(file, "null\n");
+        fclose(file);
         return;
     }
 

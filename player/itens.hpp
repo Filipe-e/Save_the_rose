@@ -112,9 +112,7 @@ class LongRange : public Equipment{
         const int getCargo(){ 
             return cargo; 
         }
-        const int getId(){ 
-            return 3; 
-        }
+
         void recharge(int cargo){
             this->cargo += cargo;
         }
