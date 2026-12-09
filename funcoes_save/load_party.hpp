@@ -10,7 +10,7 @@
 using namespace std;
 
 Player* loadPlayer(string partyMember);
-vector<Itens*>* loadPlayerInventory(string partyMember);
+//vector<Itens*>* loadPlayerInventory(string partyMember);
 Equipment* loadWeapon(string currentWeapon, string partyMember);
 Armor* loadArmor(string partyMember);
 

@@ -24,12 +24,12 @@ class Player{
         Equipment* PrimaryWeapon;
         Equipment* SecondaryWeapon;
         Armor* armor;
-        vector<Itens*>* itens; 
+        //vector<Itens*>* itens; 
 
     public:
         Player(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2, int coins = 0, 
                 Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr)
-           : name(name), life(life), baseDamage(baseDamage), resistance(resistance), weight(weight), coins(coins), PrimaryWeapon(PrimaryWeapon), SecondaryWeapon(SecondaryWeapon), armor(armor), itens(itens)
+           : name(name), life(life), baseDamage(baseDamage), resistance(resistance), weight(weight), coins(coins), PrimaryWeapon(PrimaryWeapon), SecondaryWeapon(SecondaryWeapon), armor(armor)//, itens(itens)
         {}
 
         virtual ~Player(){}
@@ -61,9 +61,9 @@ class Player{
         Armor *getArmor(){
             return armor;
         }
-        vector<Itens*>* getItens(){
-            return itens;
-        }
+        //vector<Itens*>* getItens(){
+        //    return itens;
+        //}
 
         virtual void setLife(double newlife) {
             life += newlife;
@@ -114,8 +114,9 @@ class Archer : public Player{
 
     public:
         Archer(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2, int coins = 0,
-                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr) 
-            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor, itens){}
+                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
+            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
+        {}
 
         const double getRange(){
             if(PrimaryWeapon && PrimaryWeapon->getName().find("Bow") != string::npos) return PrimaryWeapon->getRange()*1.5;
@@ -308,8 +309,9 @@ class Knight : public Player{
 
     public:
         Knight(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2, int coins = 0,
-                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr) 
-            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor, itens){}
+                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
+            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
+        {}
 
         bool defesenve_stance() { 
             return (rand() % 3) == 1; 
@@ -530,8 +532,9 @@ class Murder : public Player{
 
     public:
         Murder(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2, int coins = 0, 
-                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr) 
-            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor, itens){}
+                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
+            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
+        {}
 
         bool defesenve_futive(int w) { 
             return (rand() % w) < 2; 
@@ -699,8 +702,9 @@ class Spearman : public Player{
 
     public:
         Spearman(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2, double acceleration = 1, int coins = 0,
-                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr) 
-            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor, itens), acceleration(acceleration){}
+                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
+            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
+        , acceleration(acceleration){}
 
         double getAcceleration(){
             return acceleration;
@@ -874,8 +878,9 @@ class Warrior : public Player{
         double lifeRef;
     public:
         Warrior(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2, int coins = 0, double lifeRef = 1, 
-                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr) 
-            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor, itens), lifeRef(life){}
+                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
+            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
+            , lifeRef(life){}
 
         void setLife(double newlife) override {
             if(life < (life+newlife)) lifeRef = life+newlife;
@@ -1041,8 +1046,9 @@ class Cleric : public Player{
         double faith;
     public:
         Cleric(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2,  int coins = 0, double faith = 1,
-                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr) 
-            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor, itens), faith(faith){}
+                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
+            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
+            , faith(faith){}
 
         void setLife(double newlife) override {
             if(newlife > 0) newlife *= 2;
@@ -1169,8 +1175,9 @@ class Goblin : public Player{
         double liferef;
     public:
         Goblin(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2,  int coins = 0, double faith = 1,
-                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr) 
-            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor, itens), liferef(life){}
+                    Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
+            : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
+            , liferef(life){}
 
 
         void steal(Player& target){ 

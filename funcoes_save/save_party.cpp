@@ -21,59 +21,59 @@ void savePlayer(Player &player, string partyMember)
     fclose(file);
 }
 
-void savePlayerInventory(Player &player, string partyMember)
-{
-    string filePath = "./save/" + partyMember + "/inventory.txt";
-    FILE *file = fopen(filePath.c_str(), "w");
-
-    if (file == NULL) {
-        cout << "Erro ao abrir o arquivo de salvamento!" << endl;
-        return;
-    }
-       
-    //salva itens
-    vector<Itens*>* itens = player.getItens();
-
-    if (itens != nullptr) {
-        fprintf(file, "%d\n", itens->size());
-        for (size_t i = 0; i < itens->size(); ++i) {    
-            int id = itens->at(i)->getId();
-            fprintf(file, "%d\n", itens->at(i)->getId());
-            fprintf(file, "%s\n", itens->at(i)->getName().c_str());
-            fprintf(file, "%lf\n", itens->at(i)->getResistance());
-            fprintf(file, "%lf\n", itens->at(i)->getWeight());
-            
-            switch (id) {
-                case 1: // Armor
-                    if (Armor *armor = dynamic_cast<Armor*>(itens->at(i))) {
-                        fprintf(file, "%lf\n", armor->getDefenseResistense());
-                    }
-                    break;
-                case 2: // Equipment
-                    if (Equipment *equipment = dynamic_cast<Equipment*>(itens->at(i))) {
-                        fprintf(file, "%lf\n", equipment->getIdWeapon());
-                        fprintf(file, "%lf\n", equipment->getRange());
-                        fprintf(file, "%lf\n", equipment->getExdamage());
-                        fprintf(file, "%lf\n", equipment->getExdefense());
-                        if(equipment->getIdWeapon() == 0 || equipment->getIdWeapon() == 1) {
-                            if (LongRange *longRange = dynamic_cast<LongRange*>(equipment)) {
-                                fprintf(file, "%d\n", longRange->getCargo());
-                            }
-                        }
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-    } else {
-        fprintf(file, "null\n");
-    }
-
-    if (itens != nullptr) itens->clear();
-
-    fclose(file);
-}
+//void savePlayerInventory(Player &player, string partyMember)
+//{
+//    string filePath = "./save/" + partyMember + "/inventory.txt";
+//    FILE *file = fopen(filePath.c_str(), "w");
+//
+//    if (file == NULL) {
+//        cout << "Erro ao abrir o arquivo de salvamento!" << endl;
+//        return;
+//    }
+//       
+//    //salva itens
+//    vector<Itens*>* itens = player.getItens();
+//
+//    if (itens != nullptr) {
+//        fprintf(file, "%d\n", itens->size());
+//        for (size_t i = 0; i < itens->size(); ++i) {    
+//            int id = itens->at(i)->getId();
+//            fprintf(file, "%d\n", itens->at(i)->getId());
+//            fprintf(file, "%s\n", itens->at(i)->getName().c_str());
+//            fprintf(file, "%lf\n", itens->at(i)->getResistance());
+//            fprintf(file, "%lf\n", itens->at(i)->getWeight());
+//            
+//            switch (id) {
+//                case 1: // Armor
+//                    if (Armor *armor = dynamic_cast<Armor*>(itens->at(i))) {
+//                        fprintf(file, "%lf\n", armor->getDefenseResistense());
+//                    }
+//                    break;
+//                case 2: // Equipment
+//                    if (Equipment *equipment = dynamic_cast<Equipment*>(itens->at(i))) {
+//                        fprintf(file, "%lf\n", equipment->getIdWeapon());
+//                        fprintf(file, "%lf\n", equipment->getRange());
+//                        fprintf(file, "%lf\n", equipment->getExdamage());
+//                        fprintf(file, "%lf\n", equipment->getExdefense());
+//                        if(equipment->getIdWeapon() == 0 || equipment->getIdWeapon() == 1) {
+//                            if (LongRange *longRange = dynamic_cast<LongRange*>(equipment)) {
+//                                fprintf(file, "%d\n", longRange->getCargo());
+//                            }
+//                        }
+//                    }
+//                    break;
+//                default:
+//                    break;
+//            }
+//        }
+//    } else {
+//        fprintf(file, "null\n");
+//    }
+//
+//    if (itens != nullptr) itens->clear();
+//
+//    fclose(file);
+//}
 
 void saveWeapon(Equipment *weapon, string currentWeapon, string partyMember)
 {

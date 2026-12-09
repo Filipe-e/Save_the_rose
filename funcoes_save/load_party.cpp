@@ -33,127 +33,127 @@ Player* loadPlayer(string partyMember)
     return player;
 }
 
-vector<Itens*>* loadPlayerInventory(string partyMember) 
-{
-    string filePath = "./save/" + partyMember + "/inventory" + ".txt";
-    ifstream file(filePath.c_str());
-
-    if (!file.is_open()) {
-        cout << "Erro ao abrir o arquivo de inventário!" << endl;
-        return nullptr;
-    }
-
-    string verificacao;
-    getline(file, verificacao);
-    if (verificacao == "null") {
-        return nullptr;
-    }
-
-    int size = stoi(verificacao);
-    vector<Itens*>* itens = new vector<Itens*>();
-
-    for (size_t i = 0; i < size; ++i) {
-        int id;
-        string name;
-        double resistance;
-        double weight;
-
-        file >> id;
-        file.ignore();
-        getline(file, name);
-        file >> resistance;
-        file >> weight;
-
-        switch (id) {
-            case 0: { //Itens
-                Itens *item = new Itens(name, resistance, weight);
-                itens->push_back(item);
-            }
-
-            case 1: { //armor
-                double defenseResistense;
-                file >> defenseResistense;
-                Armor *armor = new Armor(name, resistance, weight, defenseResistense);
-                itens->push_back(armor);
-            }
-
-            case 2: { //equipment
-                int idWeapon;
-                double range;
-                double exdamage;
-                double exdefense;
-
-                file >> idWeapon;
-                file >> range;
-                file >> exdamage;
-                file >> exdefense;
-
-                switch (idWeapon) {
-                    case 0: {
-                        int cargo;
-                        file >> cargo;
-                        Bow *bow = new Bow(name, exdamage, exdefense, resistance, weight, range, cargo);
-                        itens->push_back(bow);
-                    }
-                    break;
-
-                    case 1: {
-                        int cargo;
-                        file >> cargo;
-                        Crossbow *crossbow = new Crossbow(name, exdamage, exdefense, resistance, weight, range, cargo);
-                        itens->push_back(crossbow);
-                    }
-
-                    case 2: {
-                        SquareShield *squareShield = new SquareShield(name, exdamage, exdefense, resistance, weight, range);
-                        itens->push_back(squareShield);
-                    }
-
-                    case 3: {
-                        Shield *shield = new Shield(name, exdamage, exdefense, resistance, weight, range);
-                        itens->push_back(shield);
-                    }
-
-                    case 4: {
-                        LongSword *longSword = new LongSword(name, exdamage, exdefense, resistance, weight, range);
-                        itens->push_back(longSword);
-                    }
-
-                    case 5: {
-                        Daggers *daggers = new Daggers(name, exdamage, exdefense, resistance, weight, range);
-                        itens->push_back(daggers);
-                    }
-
-                    case 6: {
-                        SimpleAxe *simpleAxe = new SimpleAxe(name, exdamage, exdefense, resistance, weight, range);
-                        itens->push_back(simpleAxe);
-                    }
-
-                    case 7: {
-                        DoubleAxe *doubleAxe = new DoubleAxe(name, exdamage, exdefense, resistance, weight, range);
-                        itens->push_back(doubleAxe);
-                    }
-
-                    case 8: {
-                        Hammer *hammer = new Hammer(name, exdamage, exdefense, resistance, weight, range);
-                        itens->push_back(hammer);
-                    }
-
-                    case 9: {
-                        Lancer *lancer = new Lancer(name, exdamage, exdefense, resistance, weight, range);
-                        itens->push_back(lancer);
-                    }
-                
-                    default:
-                        break;
-                }
-                break;
-            }
-        }
-    }
-
-    return itens;
-}
+//vector<Itens*>* loadPlayerInventory(string partyMember) 
+//{
+//    string filePath = "./save/" + partyMember + "/inventory" + ".txt";
+//    ifstream file(filePath.c_str());
+//
+//    if (!file.is_open()) {
+//        cout << "Erro ao abrir o arquivo de inventário!" << endl;
+//        return nullptr;
+//    }
+//
+//    string verificacao;
+//    getline(file, verificacao);
+//    if (verificacao == "null") {
+//        return nullptr;
+//    }
+//
+//    int size = stoi(verificacao);
+//    vector<Itens*>* itens = new vector<Itens*>();
+//
+//    for (size_t i = 0; i < size; ++i) {
+//        int id;
+//        string name;
+//        double resistance;
+//        double weight;
+//
+//        file >> id;
+//        file.ignore();
+//        getline(file, name);
+//        file >> resistance;
+//        file >> weight;
+//
+//        switch (id) {
+//            case 0: { //Itens
+//                Itens *item = new Itens(name, resistance, weight);
+//                itens->push_back(item);
+//            }
+//
+//            case 1: { //armor
+//                double defenseResistense;
+//                file >> defenseResistense;
+//                Armor *armor = new Armor(name, resistance, weight, defenseResistense);
+//                itens->push_back(armor);
+//            }
+//
+//            case 2: { //equipment
+//                int idWeapon;
+//                double range;
+//                double exdamage;
+//                double exdefense;
+//
+//                file >> idWeapon;
+//                file >> range;
+//                file >> exdamage;
+//                file >> exdefense;
+//
+//                switch (idWeapon) {
+//                    case 0: {
+//                        int cargo;
+//                        file >> cargo;
+//                        Bow *bow = new Bow(name, exdamage, exdefense, resistance, weight, range, cargo);
+//                        itens->push_back(bow);
+//                    }
+//                    break;
+//
+//                    case 1: {
+//                        int cargo;
+//                        file >> cargo;
+//                        Crossbow *crossbow = new Crossbow(name, exdamage, exdefense, resistance, weight, range, cargo);
+//                        itens->push_back(crossbow);
+//                    }
+//
+//                    case 2: {
+//                        SquareShield *squareShield = new SquareShield(name, exdamage, exdefense, resistance, weight, range);
+//                        itens->push_back(squareShield);
+//                    }
+//
+//                    case 3: {
+//                        Shield *shield = new Shield(name, exdamage, exdefense, resistance, weight, range);
+//                        itens->push_back(shield);
+//                    }
+//
+//                    case 4: {
+//                        LongSword *longSword = new LongSword(name, exdamage, exdefense, resistance, weight, range);
+//                        itens->push_back(longSword);
+//                    }
+//
+//                    case 5: {
+//                        Daggers *daggers = new Daggers(name, exdamage, exdefense, resistance, weight, range);
+//                        itens->push_back(daggers);
+//                    }
+//
+//                    case 6: {
+//                        SimpleAxe *simpleAxe = new SimpleAxe(name, exdamage, exdefense, resistance, weight, range);
+//                        itens->push_back(simpleAxe);
+//                    }
+//
+//                    case 7: {
+//                        DoubleAxe *doubleAxe = new DoubleAxe(name, exdamage, exdefense, resistance, weight, range);
+//                        itens->push_back(doubleAxe);
+//                    }
+//
+//                    case 8: {
+//                        Hammer *hammer = new Hammer(name, exdamage, exdefense, resistance, weight, range);
+//                        itens->push_back(hammer);
+//                    }
+//
+//                    case 9: {
+//                        Lancer *lancer = new Lancer(name, exdamage, exdefense, resistance, weight, range);
+//                        itens->push_back(lancer);
+//                    }
+//                
+//                    default:
+//                        break;
+//                }
+//                break;
+//            }
+//        }
+//    }
+//
+//    return itens;
+//}
 
 Equipment* loadWeapon(string currentWeapon, string partyMember) 
 {
