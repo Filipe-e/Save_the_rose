@@ -32,51 +32,48 @@ void savePlayerInventory(Player &player, string partyMember)
        
     //salva itens
     vector<Itens*>* itens = player.getItens();
-    cout << "bananas: " << (itens != nullptr ? itens->size() : 0) << endl; // Debugging line
-    fprintf(file, "sla\n");
-    //if (itens != nullptr) {
-    //    fprintf(file, "%d\n", itens->size());
-    //    for (size_t i = 0; i < itens->size(); ++i) {    
-    //        int id = itens->at(i)->getId();
-    //        fprintf(file, "%d\n", itens->at(i)->getId());
-    //        fprintf(file, "%s\n", itens->at(i)->getName().c_str());
-    //        fprintf(file, "%lf\n", itens->at(i)->getResistance());
-    //        fprintf(file, "%lf\n", itens->at(i)->getWeight());
-    //        
-    //        switch (id) {
-    //            case 1: // Armor
-    //                if (Armor *armor = dynamic_cast<Armor*>(itens->at(i))) {
-    //                    fprintf(file, "%lf\n", armor->getDefenseResistense());
-    //                }
-    //                break;
-    //            case 2: // Equipment
-    //                if (Equipment *equipment = dynamic_cast<Equipment*>(itens->at(i))) {
-    //                    fprintf(file, "%lf\n", equipment->getRange());
-    //                    fprintf(file, "%lf\n", equipment->getExdamage());
-    //                    fprintf(file, "%lf\n", equipment->getExdefense());
-    //                }
-    //                break;
-    //            case 3: // LongRange
-    //                if (LongRange *longRange = dynamic_cast<LongRange*>(itens->at(i))) {
-    //                    fprintf(file, "%lf\n", longRange->getRange());
-    //                    fprintf(file, "%lf\n", longRange->getExdamage());
-    //                    fprintf(file, "%lf\n", longRange->getExdefense());
-    //                    fprintf(file, "%d\n", longRange->getCargo());
-    //                }
-    //                break;
-    //            default:
-    //                break;
-    //        }
-    //    }
-    //} else {
-    //    fprintf(file, "null\n");
-    //}
-    fprintf(file, "sla\n");
-    itens->clear();
+
+    if (itens != nullptr) {
+        fprintf(file, "%d\n", itens->size());
+        for (size_t i = 0; i < itens->size(); ++i) {    
+            int id = itens->at(i)->getId();
+            fprintf(file, "%d\n", itens->at(i)->getId());
+            fprintf(file, "%s\n", itens->at(i)->getName().c_str());
+            fprintf(file, "%lf\n", itens->at(i)->getResistance());
+            fprintf(file, "%lf\n", itens->at(i)->getWeight());
+            
+            switch (id) {
+                case 1: // Armor
+                    if (Armor *armor = dynamic_cast<Armor*>(itens->at(i))) {
+                        fprintf(file, "%lf\n", armor->getDefenseResistense());
+                    }
+                    break;
+                case 2: // Equipment
+                    if (Equipment *equipment = dynamic_cast<Equipment*>(itens->at(i))) {
+                        fprintf(file, "%lf\n", equipment->getRange());
+                        fprintf(file, "%lf\n", equipment->getExdamage());
+                        fprintf(file, "%lf\n", equipment->getExdefense());
+                    }
+                    break;
+                case 3: // LongRange
+                    if (LongRange *longRange = dynamic_cast<LongRange*>(itens->at(i))) {
+                        fprintf(file, "%lf\n", longRange->getRange());
+                        fprintf(file, "%lf\n", longRange->getExdamage());
+                        fprintf(file, "%lf\n", longRange->getExdefense());
+                        fprintf(file, "%d\n", longRange->getCargo());
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    } else {
+        fprintf(file, "null\n");
+    }
+
+    if (itens != nullptr) itens->clear();
 
     fclose(file);
-
-    cout << "passei aqui" << endl;
 }
 
 void saveWeapon(Equipment *weapon, string currentWeapon, string partyMember)
