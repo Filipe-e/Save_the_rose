@@ -505,7 +505,7 @@ int choosehand(){
 
 team mission1(Player& player){
     team partyy;
-    wait(500);
+    wait(5000);
     clear_screen();
     cout << "Obrigado! Nobre aventureiro, eh um grande prazer te-lo aqui conosco!\n";
     cout << "Voce esta convocado para um missao no interior da floresta! Que otimo eh a sua primeira missao\n";
@@ -514,27 +514,27 @@ team mission1(Player& player){
     cout << "   Exterminar os goblins\n";
     cout << "   Garantir a sobrevivencia e o bem-estar dos camponeses\n";
     cout << "Boa sorte!\n";
-    wait(500);
+    wait(6000);
     clear_screen();
     bar();
     screentreesway();
     bar();
     cout << "Eh uma bela vista. Voce nota.\n";
     bar();
-    wait(1000);
+    wait(6000);
     clear_screen();
     bar();
     houses();
     bar();
     cout << "Voce nota uma vila, parece vazio, deveria ter pessoa por ai...\n";
     bar();
-    wait(1500);
+    wait(6000);
     clear_screen();
     bar();
     longgoblin();
     bar();
     cout << "Voce avistou seus inimigos, ataque-os!!\n";
-    wait(1000);
+    wait(3000);
     clear_screen();
     bar();
     closegolbin();
@@ -556,24 +556,24 @@ team mission1(Player& player){
         bar();
         cout << "Ataque do Goblin: " << goblins.at(g)->attack(player, (rand() % 2) + 1) << endl;
         bar();
-        wait(1000);
+        wait(3000);
         clear_screen();
         }
         if(goblins.at(g)->getLife() <= 0){  
             deadgoblin();
-            wait(1000);
+            wait(4000);
             clear_screen();
             delete goblins.at(g);
             goblins.erase(goblins.begin() + g);
         }
-        if(player.getLife() < 0){
+        if(player.getLife() <= 0){
             for(size_t i = 0; i < goblins.size(); i++){
                 delete goblins.at(i);
                 goblins.erase(goblins.begin() + i);}
         }
         
     }
-    if(player.getLife() < 0){
+    if(player.getLife() <= 0){
         partyy.player = false;
         cout << "Que isso jogador, mas ja?\n";
         cout << "Infelizmente sua jornada termina aqui, os camponeses perdem a vida, e a vila...\n";
@@ -581,8 +581,11 @@ team mission1(Player& player){
         cout << "A cidade queima pela chegada de um dragao, pois nao houve quem os salvesse.\n";
 
     } else {
+        cout << "Parabens voce acabou com os goblins, está na hora de voltar para a guilda para se preparar para a próxima missão!" << endl;
         partyy.player = true;
     }
+
+    wait(6000);
     return partyy;
 
 }
