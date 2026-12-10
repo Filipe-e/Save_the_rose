@@ -128,3 +128,16 @@ void saveArmor(Armor *armor, string partyMember)
 
     fclose(file);
 }
+
+void saveMission(int milestone)
+{
+    string filePath = "./save/mission.txt";
+    FILE *file = fopen(filePath.c_str(), "w");
+
+    if (file == NULL) {
+        cout << "Erro ao abrir o arquivo de salvamento!" << endl;
+        return;
+    }
+
+    fprintf(file, "%i\n", milestone);
+}

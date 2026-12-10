@@ -9,9 +9,9 @@
 #include <chrono>   // Para definir o tempo (segundos, milissegundos)
 #include <stdlib.h>
 
-#include "./screens/screensScenes.hpp"
-#include "./screens/screensWeapons.hpp"
-#include "./player/classes_player.hpp"
+#include "../screens/screensScenes.hpp"
+#include "../screens/screensWeapons.hpp"
+#include "../player/classes_player.hpp"
 
 using namespace std;
 

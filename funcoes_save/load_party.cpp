@@ -285,3 +285,19 @@ Armor* loadArmor(string partyMember)
     Armor *armor = new Armor(name, resistance, weight, defenseResistense);
     return armor;
 }
+
+int loadMission()
+{
+    string filePath = "./save/mission.txt";
+    ifstream file(filePath.c_str());
+
+    if (!file.is_open()) {
+        cout << "Erro ao abrir o arquivo de mission!" << endl;
+        return -1;
+    }
+
+    int milestone;
+    file >> milestone;
+
+    return milestone;
+}
