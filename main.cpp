@@ -43,9 +43,11 @@ int main()
             milestone = 0;
 
             cout << "Salvando personagem" << endl;
-
             saveMission(milestone);
             savePlayer(*players.at(0), "player");
+            saveWeapon(players.at(0)->getPrimaryWeapon(), "primary_weapon", "player");
+            saveWeapon(players.at(0)->getSecondaryWeapon(), "secondary_weapon", "player");
+            saveArmor(players.at(0)->getArmor(), "player");
         }
     } else {
         players.push_back(playerCreator());
@@ -57,20 +59,54 @@ int main()
         milestone = 0;
 
         cout << "Salvando personagem" << endl;
+        saveMission(milestone);
+        savePlayer(*players.at(0), "player");
+        saveWeapon(players.at(0)->getPrimaryWeapon(), "primary_weapon", "player");
+        saveWeapon(players.at(0)->getSecondaryWeapon(), "secondary_weapon", "player");
+        saveArmor(players.at(0)->getArmor(), "player");
     }
 
     if (milestone == -1) return 1;
 
-    
-
-    if(milestone < 1) {
+    if (milestone < 1) {
         party = mission1(*players.at(0));
+        if (!party.player) return 0;
+        milestone = 1;
+        cout << "salvando progresso" << endl;
+        saveMission(milestone);
+        savePlayer(*players.at(0), "player");
+        saveWeapon(players.at(0)->getPrimaryWeapon(), "primary_weapon", "player");
+        saveWeapon(players.at(0)->getSecondaryWeapon(), "secondary_weapon", "player");
+        saveArmor(players.at(0)->getArmor(), "player");
     }
 
-    cout << "salvando progresso" << endl;
+    //pré missão: player vai pra guilda etc, etc...
 
+    if (milestone < 2) {
+        party = mission2(players);
+        if (!party.player) return 0;
+        milestone = 2;
+        cout << "salvando progresso" << endl;
+        saveMission(milestone);
+        savePlayer(*players.at(0), "player");
+        saveWeapon(players.at(0)->getPrimaryWeapon(), "primary_weapon", "player");
+        saveWeapon(players.at(0)->getSecondaryWeapon(), "secondary_weapon", "player");
+        saveArmor(players.at(0)->getArmor(), "player");
+    }
 
+    //pré missão: player volta pra guilda etc, etc...
 
+    if (milestone < 3) {
+        party = mission3(players);
+        if (!party.player) return 0;
+        milestone = 3;
+        cout << "salvando progresso" << endl;
+        saveMission(milestone);
+        savePlayer(*players.at(0), "player");
+        saveWeapon(players.at(0)->getPrimaryWeapon(), "primary_weapon", "player");
+        saveWeapon(players.at(0)->getSecondaryWeapon(), "secondary_weapon", "player");
+        saveArmor(players.at(0)->getArmor(), "player");
+    }
 
     return 0;
 }

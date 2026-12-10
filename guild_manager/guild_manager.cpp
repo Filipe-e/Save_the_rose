@@ -590,7 +590,7 @@ team mission1(Player& player){
 
 }
 
-team mission2(vector<Player*>& players, Player& player){
+team mission2(vector<Player*>& players){
     team partyy;
     wait(500);
     clear_screen();

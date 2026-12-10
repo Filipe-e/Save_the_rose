@@ -30,6 +30,8 @@ void printEquipament (vector<Equipment*> equipamentos);
 void teamManeger (vector<Player*> &party);
 void partyAssembler (vector<Player*> &party);
 team mission1(Player& player);
+team mission2(vector<Player*>& players);
+team mission3(vector<Player*>& players);
 void wait(int milisecond);
 void clear_screen();
 #endif 
