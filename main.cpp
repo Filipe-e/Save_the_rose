@@ -11,6 +11,7 @@ int main()
         do {
             cout << "Tem algum jogo salvo que deseja continuar?" << endl;
             cout << "1. Continuar :: 2. Começar um novo jogo" << endl;
+            cin >> opc;
         } while (opc != 1 || opc != 2);
 
         if (opc == 1) {
@@ -83,7 +84,7 @@ int main()
     //pré missão: player vai pra guilda etc, etc...
 
     if (milestone < 2) {
-        party = mission2(players);
+        //party = mission2(players);
         if (!party.player) return 0;
         milestone = 2;
         cout << "salvando progresso" << endl;
@@ -97,7 +98,7 @@ int main()
     //pré missão: player volta pra guilda etc, etc...
 
     if (milestone < 3) {
-        party = mission3(players);
+        //party = mission3(players);
         if (!party.player) return 0;
         milestone = 3;
         cout << "salvando progresso" << endl;

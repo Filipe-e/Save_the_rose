@@ -589,7 +589,7 @@ team mission1(Player& player){
     return partyy;
 
 }
-
+/*
 team mission2(vector<Player*>& players){
     team partyy;
     wait(500);
@@ -672,4 +672,4 @@ team mission2(vector<Player*>& players){
     partyy.player = true;
     return partyy;
 
-}
+}*/
