@@ -5,4 +5,10 @@
 
 using namespace std;
 
+void bar();
+void longgoblin();
+void deadgoblin();
+void closegolbin();
+void houses();
+void screentreesway();
 #endif

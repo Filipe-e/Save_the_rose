@@ -1,5 +1,17 @@
 #include "./guild_manager.hpp"
+#include "screensScenes.hpp"
 
+
+void clear_screen() {
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
+}
+void wait(int milisecond){
+    this_thread::sleep_for(chrono::milliseconds(milisecond));
+}
 vector<Player*> partyGenarator() 
 {
     srand(time(NULL));
@@ -235,4 +247,185 @@ void partyAssembler (vector<Player*> &party)
    party.push_back(choices.at(troca-1));
 
    choices.clear();
+}
+int choosehand(){
+    int escolha = 99;
+    cout << "Com qual(s) mao(s) voce ira atacar: \n";
+    cout << "   [1] Mao direita\n";
+    cout << "   [2] Mao esquerda\n";
+    cout << "   [3] As duas\n";
+    while (escolha < 1 || escolha > 3)
+    {
+        cin >> escolha;
+    }
+    clear_screen();
+    return escolha;
+}
+
+team mission1(Player& player){
+    team partyy;
+    wait(500);
+    clear_screen();
+    cout << "Obrigado! Nobre aventureiro, eh um grande prazer te-lo aqui conosco!\n";
+    cout << "Voce esta convocado para um missao no interior da floresta! Que otimo eh a sua primeira missao\n";
+    cout << "\n\nAtencao para o objetivo da missao:\n";
+    cout << "   Encontrar os goblins\n";
+    cout << "   Exterminar os goblins\n";
+    cout << "   Garantir a sobrevivencia e o bem-estar dos camponeses\n";
+    cout << "Boa sorte!\n";
+    wait(500);
+    clear_screen();
+    bar();
+    screentreesway();
+    bar();
+    cout << "Eh uma bela vista. Voce nota.\n";
+    bar();
+    wait(1000);
+    clear_screen();
+    bar();
+    houses();
+    bar();
+    cout << "Voce nota uma vila, parece vazio, deveria ter pessoa por ai...\n";
+    bar();
+    wait(1500);
+    clear_screen();
+    bar();
+    longgoblin();
+    bar();
+    cout << "Voce avistou seus inimigos, ataque-os!!\n";
+    wait(1000);
+    clear_screen();
+    bar();
+    closegolbin();
+    bar();
+    vector<Goblin*> goblins = {
+        new Goblin("Quadrado", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de ferro", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), new Shield("Escudo de couro", 20, (rand() % 51) + 10, (rand() % 1321) + 590, 1, 1), new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)), 
+        new Goblin("Bola", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de ferro", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), new SquareShield("Escudo de couro", 20, (rand() % 51) + 10, (rand() % 1321) + 590, 1, 1), new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)), 
+        new Goblin("Triangulo", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de ferro", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), new Daggers("Adaga de pedra", 20, (rand() % 51) + 10, (rand() % 1321) + 590, 1, 1), new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)), 
+        new Goblin("Paraboloide", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new SimpleAxe("Machado de prata", (rand() % 10) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), new Shield("Escudo de couro", 20, (rand() % 51) + 10, (rand() % 1321) + 590, 1, 1), new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)), 
+        new Goblin("Poligono", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de aco", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), nullptr, new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50))
+    };
+    while(!goblins.empty()){
+        int g = rand() % goblins.size();
+        while(player.getLife() > 0 && goblins.at(g)->getLife() > 0){
+        bar();
+        cout << "Vida do player: " << player.getLife() << " | " << "Vida do oponente:" << goblins.at(g)->getLife() << endl;
+        bar();
+        cout << "Ataque do player: " << player.attack(*goblins.at(g), choosehand()) << endl;
+        bar();
+        cout << "Ataque do Goblin: " << goblins.at(g)->attack(player, (rand() % 2) + 1) << endl;
+        bar();
+        wait(1000);
+        clear_screen();
+        }
+        if(goblins.at(g)->getLife() < 0){  
+            deadgoblin();
+            wait(1000);
+            clear_screen();
+            delete goblins.at(g);
+            goblins.erase(goblins.begin() + g);
+        }
+        if(player.getLife() < 0){
+            for(size_t i = 0; i < goblins.size(); i++){
+                delete goblins.at(i);
+                goblins.erase(goblins.begin() + i);}
+        }
+        
+    }
+    if(player.getLife() < 0){
+        partyy.player = false;
+        cout << "Que isso jogador, mas ja?\n";
+        cout << "Infelizmente sua jornada termina aqui, os camponeses perdem a vida, e a vila...\n";
+        wait(500);
+        cout << "A cidade queima pela chegada de um dragao, pois nao houve quem os salvesse.\n";
+
+    }
+    partyy.player = true;
+    return partyy;
+
+}
+
+
+team mission2(vector<Player*>& players, Player& player){
+    team partyy;
+    wait(500);
+    clear_screen();
+    cout << "Obrigado! Nobre aventureiro, eh um grande prazer te-lo aqui conosco!\n";
+    cout << "Voce esta convocado para um missao no interior da floresta! Que otimo eh a sua primeira missao\n";
+    cout << "\n\nAtencao para o objetivo da missao:\n";
+    cout << "   Encontrar os goblins\n";
+    cout << "   Exterminar os goblins\n";
+    cout << "   Garantir a sobrevivencia e o bem-estar dos camponeses\n";
+    cout << "Boa sorte!\n";
+    wait(500);
+    clear_screen();
+    bar();
+    screentreesway();// tem que mudarr daqui pra baixo
+    bar();
+    cout << "Eh uma bela vista. Voce nota.\n";
+    bar();
+    wait(1000);
+    clear_screen();
+    bar();
+    houses();
+    bar();
+    cout << "Voce nota uma vila, parece vazio, deveria ter pessoa por ai...\n";
+    bar();
+    wait(1500);
+    clear_screen();
+    bar();
+    longgoblin();
+    bar();
+    cout << "Voce avistou seus inimigos, ataque-os!!\n";
+    wait(1000);
+    clear_screen();
+    bar();
+    closegolbin();
+    bar();
+    vector<Player*> tropas = {
+        new Knight("Gemino", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de ferro", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), new Shield("Escudo de couro", 20, (rand() % 51) + 10, (rand() % 1321) + 590, 1, 1), new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)), 
+        new Archer("Claudio", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de ferro", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), new SquareShield("Escudo de couro", 20, (rand() % 51) + 10, (rand() % 1321) + 590, 1, 1), new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)), 
+        new Murder("Gepeto", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de ferro", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), new Daggers("Adaga de pedra", 20, (rand() % 51) + 10, (rand() % 1321) + 590, 1, 1), new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)), 
+        new Knight("Groku", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new SimpleAxe("Machado de prata", (rand() % 10) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), new Shield("Escudo de couro", 20, (rand() % 51) + 10, (rand() % 1321) + 590, 1, 1), new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)), 
+        new Knight("Codo", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de aco", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), nullptr, new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50)),
+        new Knight("Copiloto", (rand() % 31) + 20, (rand() % 11) + 20, (rand() % 11) + 20, 3, (rand() % 10) + 20, new Daggers("Adaga de aco", (rand() % 5) + 20, (rand() % 10) + 10, (rand() % 300) + 120, 2, 1), nullptr, new Armor("armadura de malha", (rand() % 2000) + 250, 1, (rand() % 50) + 50))
+    };
+    while(!tropas.empty()){
+        int g = rand() % tropas.size();
+        while(player.getLife() > 0 && tropas.at(g)->getLife() > 0){
+        bar();
+        cout << "Vida do player: " << player.getLife() << " | " << "Vida do oponente:" << tropas.at(g)->getLife() << endl;
+        bar();
+        cout << "Ataque do player: " << player.attack(*tropas.at(g), choosehand()) << endl;
+        bar();
+        cout << "Ataque do Goblin: " << tropas.at(g)->attack(player, (rand() % 2) + 1) << endl;
+        bar();
+        wait(1000);
+        clear_screen();
+        }
+        if(tropas.at(g)->getLife() < 0){  
+            deadgoblin();
+            wait(1000);
+            clear_screen();
+            delete tropas.at(g);
+            tropas.erase(tropas.begin() + g);
+        }
+        if(player.getLife() < 0){
+            for(size_t i = 0; i < tropas.size(); i++){
+                delete tropas.at(i);
+                tropas.erase(tropas.begin() + i);}
+        }
+        
+    }
+    if(player.getLife() < 0){
+        partyy.player = false;
+        cout << "Que isso jogador, mas ja?\n";
+        cout << "Infelizmente sua jornada termina aqui, os camponeses perdem a vida, e a vila...\n";
+        wait(500);
+        cout << "A cidade queima pela chegada de um dragao, pois nao houve quem os salvesse.\n";
+
+    }
+    partyy.player = true;
+    return partyy;
+
 }

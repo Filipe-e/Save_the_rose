@@ -32,7 +32,11 @@ class Player{
            : name(name), life(life), baseDamage(baseDamage), resistance(resistance), weight(weight), coins(coins), PrimaryWeapon(PrimaryWeapon), SecondaryWeapon(SecondaryWeapon), armor(armor)//, itens(itens)
         {}
 
-        virtual ~Player(){}
+        virtual ~Player(){
+            delete PrimaryWeapon;
+            delete SecondaryWeapon;
+            delete armor;
+        }
 
         const string& getName(){ 
             return name; 
@@ -100,7 +104,7 @@ class Player{
             return damage_sustained;
         }
 
-        virtual double attack(Player& target) {
+        virtual double attack(Player& target, int hand) {
             double actual_damage = target.defense(baseDamage);
             target.setLife(-actual_damage);
             return actual_damage;
@@ -1174,7 +1178,7 @@ class Goblin : public Player{
     private:
         double liferef;
     public:
-        Goblin(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2,  int coins = 0, double faith = 1,
+        Goblin(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2,  int coins = 0,
                     Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
             , liferef(life){}

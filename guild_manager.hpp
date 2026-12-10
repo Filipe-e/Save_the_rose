@@ -5,14 +5,24 @@
 #include <string>
 #include <vector>
 #include <ctime>
+#include <thread>   // Para controlar a thread atual
+#include <chrono>   // Para definir o tempo (segundos, milissegundos)
+#include <stdlib.h>
 
 #include "./player/classes_player.hpp"
 
 using namespace std;
-
+struct team
+{
+    bool player;
+    bool teammate1;
+    bool teammate2;
+};
 vector<Player*> partyGenarator();
 void printPlayers (vector<Player*> players);
 void teamManeger (vector<Player*> &party);
 void partyAssembler (vector<Player*> &party);
-
+team mission1(Player& player);
+void wait(int milisecond);
+void clear_screen();
 #endif 
