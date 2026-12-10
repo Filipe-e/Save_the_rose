@@ -11,4 +11,11 @@ void deadgoblin();
 void closegolbin();
 void houses();
 void screentreesway();
+void montainway();
+void riverway();
+void enemies();
+void eaxe();
+void esword();
+void edaggers();
+void espear();
 #endif
