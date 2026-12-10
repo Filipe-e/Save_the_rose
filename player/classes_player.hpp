@@ -709,7 +709,7 @@ class Spearman : public Player{
         double getAcceleration(){
             return acceleration;
         }
-            void rest() { 
+        void rest() { 
             acceleration++; 
         }
         double impulse(){ 
