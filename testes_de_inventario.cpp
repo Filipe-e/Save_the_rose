@@ -18,14 +18,5 @@ int main(){
     players[0]->equipArmor(loadArmor("player"));
 
     //cout << "tamanho do inventário: " << itens->size() << endl;
-
-    partyAssembler(players);
-    cout << endl << "atual party" << endl << endl; 
-    printPlayers(players);
-
-    teamManeger(players);
-    cout << endl << "nova party" << endl << endl;
-    printPlayers(players);
-
     return 0;
 }

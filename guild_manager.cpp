@@ -1,6 +1,4 @@
 #include "./guild_manager.hpp"
-#include "screensScenes.hpp"
-
 
 void clear_screen() {
     #ifdef _WIN32
@@ -12,6 +10,218 @@ void clear_screen() {
 void wait(int milisecond){
     this_thread::sleep_for(chrono::milliseconds(milisecond));
 }
+
+Player* playerCreator(void)
+{
+    string name;
+    int flag = 0;
+    do {
+        cout << "Escolha seu personagem para embarcar na aventura!" << endl;
+        bar();
+        cout << "Primeiro precisamos saber seu nome!" << endl;
+        cout << "Digite o nome aqui: ";
+        getline(cin, name);
+
+        cout << name << " está pronto para se juntar a aventura?" << endl;
+        cout << "1. Sim, estou pronto!" << endl;
+        cout << "2. Não, quero trocar de nome!" << endl;
+        cin >> flag;
+        cin.ignore();
+
+    } while (flag != 1);
+
+    cout << "Ótimo! Agora, que classe vc será?" << endl;
+    cout << "Sua classe define seus pontos de vida, de ataque iniciais e habilidades especiais!" << endl;
+    wait(1000);
+
+    Player* player;
+
+    vector<Player*> classes;
+    classes.push_back(new Murder(name, 170, 30, 4, 1, 20, nullptr, nullptr, nullptr));
+    classes.push_back(new Archer(name, 200, 30, 5, 2, 10, nullptr, nullptr, nullptr));
+    classes.push_back(new Knight(name, 250, 25, 10, 2, 7, nullptr, nullptr, nullptr));
+    classes.push_back(new Spearman(name, 230, 27, 9, 1, 1, 10, nullptr, nullptr, nullptr));
+    classes.push_back(new Warrior(name, 300, 25, 5, 3, 5, 300, nullptr, nullptr, nullptr));
+    classes.push_back(new Cleric(name, 200, 23, 7, 2, 15, 1, nullptr, nullptr, nullptr));
+    
+    printPlayers(classes);
+    cout << "Não se preocupe, as armas você escolherá depois" << endl;
+    bar();
+
+    int j;
+    do {    
+        cout << "Que classe gostaria de ser?" << endl;
+        cout << "1. Assassino :: 2. Arqueiro  :: 3. Cavaleiro" << endl;
+        cout << "4. Lanceiro  :: 5. Guerreiro :: 6. Clérigo" << endl;
+        bar();
+        cout << "Digite aqui o número da opção desejada: ";
+        cin >> j;
+        j--;
+
+
+        switch (j) {
+                case 0: { // Murder
+                    int weight = rand() % 2 + 1;
+                    player = new Murder(name, 170, 30, 4, 1, 20, nullptr, nullptr, nullptr);
+                    cout << "Ótimo, você escolheu ser Assassino!" << endl;
+                    break;
+                }
+                case 1: { // Archer
+                    int weight = rand() % 3 + 1;
+                    player = new Archer(name, 200, 30, 5, 2, 10, nullptr, nullptr, nullptr);
+                    cout << "Ótimo, você escolheu ser Arqueiro!" << endl;
+                    break;
+                }
+                case 2:{ // Knight
+                    int weight = rand() % 2 + 1;
+                    player = new Knight(name, 250, 25, 10, 2, 7, nullptr, nullptr, nullptr);
+                    cout << "Ótimo, você escolheu ser Cavaleiro!" << endl;
+                    break;
+                }
+                case 3:{ // Spearman
+                    int weight = rand() % 2 + 1;
+                    player = new Spearman(name, 230, 27, 9, 1, 1, 10, nullptr, nullptr, nullptr);
+                    cout << "Ótimo, você escolheu ser Lanceiro!" << endl;
+                    break;
+                }
+                case 4:{ // Warrior
+                    int weight = rand() % 4 + 1;
+                    player = new Warrior(name, 300, 25, 5, 3, 5, 300, nullptr, nullptr, nullptr);
+                    cout << "Ótimo, você escolheu ser Guerreiro!" << endl;
+                    break;
+                }
+                case 5:{ // Cleric
+                    int weight = rand() % 3 + 1;
+                    player = new Cleric(name, 200, 23, 7, 2, 15, 1, nullptr, nullptr, nullptr);
+                    cout << "Ótimo, você escolheu ser Clérigo!" << endl;
+                    break;
+                }
+
+                default: 
+                    break;
+        }
+    } while ((j < 0) || (j > 5));
+
+    wait(1000);
+    classes.clear();
+    return player;
+}
+
+void equipamentGiver(Player &player)
+{
+    cout << "Está na hora de escolher seus primeiros equipamentos!" << endl;
+    if (dynamic_cast<Cleric*>(&player)) {
+        cout << "Sua classe se dá muito bem como suporte, curando aliados e sendo curado" << endl;
+    } else {
+        cout << "Sua classe se dá muito bem e tem vantagens ao usar ";
+        if (dynamic_cast<Archer*>(&player)) cout << "arcos e crossbows" << endl;
+        if (dynamic_cast<Murder*>(&player)) cout << "adagas" << endl;
+        if (dynamic_cast<Knight*>(&player)) cout << "espadas e escudos" << endl;
+        if (dynamic_cast<Spearman*>(&player)) cout << "lanças" << endl;
+        if (dynamic_cast<Warrior*>(&player)) cout << "machados" << endl;
+    }
+
+    cout << "Mas não se prenda a isso, você pode escolher a arma e armadura que quiser. Use o que mais se adequa ao personagem que você quer jogar!" << endl;
+    wait(2000);
+
+
+    vector<Equipment*> equipamento;
+    equipamento.push_back(new Bow("Arco de oliveira", 35, 30, 1200, 3, 40, 100));
+    equipamento.push_back(new Crossbow("Besta simples", 40, 20, 1200, 4, 40, 100));
+    equipamento.push_back(new SquareShield("Escudo quadrado de madeira", 4, 60, 1000, 5, 1));
+    equipamento.push_back(new Shield("Escudo de couro", 3, 50, 1000, 4, 1));
+    equipamento.push_back(new LongSword("Espada de ferro", 40, 35, 1500, 2, 3));
+    equipamento.push_back(new Daggers("adaga de aço", 30, 40, 1600, 1, 2));
+    equipamento.push_back(new SimpleAxe("Machado do lenhador", 40, 30, 1200, 2, 3));
+    equipamento.push_back(new DoubleAxe("Machado duplo de guerra", 50, 30, 1200, 4, 4));
+    equipamento.push_back(new Hammer("Martelo de guerra", 45, 30, 1200, 4, 3));
+    equipamento.push_back(new Lancer("Lança", 40, 30, 1300, 2, 6));
+
+    printEquipament(equipamento);
+
+    for (size_t i = 0; i < 2; i++){
+        int j;
+        do {    
+            if (i == 0) cout << "Qual será a sua arma principal?" << endl;
+            if (i == 1) cout << "Qual será a sua arma secundária?" << endl;
+
+            cout << "1. Arco de oliveira :: 2. Besta simples :: 3. Escudo quadrado de madeira" << endl;
+            cout << "4. Escudo de couro :: 5. Espada de ferro :: 6. adaga de aço" << endl;
+            cout << "7. Machado do lenhador :: 8. Machado duplo de guerra :: 9. Martelo de guerra" << endl;
+            cout << "10. Lança" << endl;
+            bar();
+            cout << "Digite aqui o número da opção desejada: ";
+            cin >> j;
+            j--;
+
+
+            switch (j) {
+                    case 0: { 
+                        if (i == 0) player.equipPrimaryWeapon(new Bow("Arco de oliveira", 35, 30, 1200, 3, 40, 100));
+                        if (i == 1) player.equipSecondaryWeapon(new Bow("Arco de oliveira", 35, 30, 1200, 3, 40, 100));
+                        break;
+                    }
+                    case 1: { 
+                        if (i == 0) player.equipPrimaryWeapon(new Crossbow("Besta simples", 40, 20, 1200, 4, 40, 100));
+                        if (i == 1) player.equipSecondaryWeapon(new Crossbow("Besta simples", 40, 20, 1200, 4, 40, 100));
+                        break;
+                    }
+                    case 2:{ 
+                        if (i == 0) player.equipPrimaryWeapon(new SquareShield("Escudo quadrado de madeira", 4, 60, 1000, 5, 1));
+                        if (i == 1) player.equipSecondaryWeapon(new SquareShield("Escudo quadrado de madeira", 4, 60, 1000, 5, 1));
+                        break;
+                    }
+                    case 3:{ 
+                        if (i == 0) player.equipPrimaryWeapon(new Shield("Escudo de couro", 3, 50, 1000, 4, 1));
+                        if (i == 1) player.equipSecondaryWeapon(new Shield("Escudo de couro", 3, 50, 1000, 4, 1));
+                        break;
+                    }
+                    case 4:{ 
+                        if (i == 0) player.equipPrimaryWeapon(new LongSword("Espada de ferro", 40, 35, 1500, 2, 3));
+                        if (i == 1) player.equipSecondaryWeapon(new LongSword("Espada de ferro", 40, 35, 1500, 2, 3));
+                        break;
+                    }
+                    case 5:{ 
+                        if (i == 0) player.equipPrimaryWeapon(new Daggers("adaga de aço", 30, 40, 1600, 1, 2));
+                        if (i == 1) player.equipSecondaryWeapon(new Daggers("adaga de aço", 30, 40, 1600, 1, 2));
+                        break;
+                    }
+                    case 6: { 
+                        if (i == 0) player.equipPrimaryWeapon(new SimpleAxe("Machado do lenhador", 40, 30, 1200, 2, 3));
+                        if (i == 1) player.equipSecondaryWeapon(new SimpleAxe("Machado do lenhador", 40, 30, 1200, 2, 3));
+                        break;
+                    }
+                    case 7: { 
+                        if (i == 0) player.equipPrimaryWeapon(new DoubleAxe("Machado duplo de guerra", 50, 30, 1200, 4, 4));
+                        if (i == 1) player.equipSecondaryWeapon(new DoubleAxe("Machado duplo de guerra", 50, 30, 1200, 4, 4));
+                        break;
+                    }
+                    case 8:{ 
+                        if (i == 0) player.equipPrimaryWeapon(new Hammer("Martelo de guerra", 45, 30, 1200, 4, 3));
+                        if (i == 1) player.equipSecondaryWeapon(new Hammer("Martelo de guerra", 45, 30, 1200, 4, 3));
+                        break;
+                    }
+                    case 9:{ 
+                        if (i == 0) player.equipPrimaryWeapon(new Lancer("Lança", 40, 30, 1300, 2, 6));
+                        if (i == 1) player.equipSecondaryWeapon(new Lancer("Lança", 40, 30, 1300, 2, 6));
+                        break;
+                    }
+
+                    default: 
+                        break;
+            }
+        } while ((j < 0) || (j > 9));
+    }
+
+    cout << "Agora que está equipado com suas armas chegou a hora de pegar a sua armadura." << endl;
+    cout << "Infelizmente a unica armadura que temos é a de couro simples ali, mas ela já vai te proteger de muitos golpes." << endl;
+    cout << "Boa sorte! E tente não morrer!" << endl;
+
+    equipamento.clear();
+
+    player.equipArmor(new Armor("Armadura simples de couro", 1500, 5, 30));
+}
+
 vector<Player*> partyGenarator() 
 {
     srand(time(NULL));
@@ -77,6 +287,7 @@ vector<Player*> partyGenarator()
 void printPlayers (vector<Player*> players)
 {
     for (size_t i = 0; i < players.size(); i++) {
+        bar();
         cout << "Nome: " << players.at(i)->getName() << endl;
         cout << "Classe: ";
         if (dynamic_cast<Archer*>(players.at(i))) cout << "Arqueiro" << endl;
@@ -109,7 +320,36 @@ void printPlayers (vector<Player*> players)
         } else {
             cout << "Sem armadura!" << endl;
         }
+        bar();
     }
+}
+
+void printEquipament (vector<Equipment*> equipamentos) 
+{
+   for (size_t i = 0; i < equipamentos.size(); i++) {
+        bar();
+        cout << "Nome: " << equipamentos.at(i)->getName() << endl;
+        cout << "Tipo: ";
+        if (dynamic_cast<Bow*>(equipamentos.at(i))) cout << "Arco" << endl;
+        if (dynamic_cast<Crossbow*>(equipamentos.at(i))) cout << "Crossbow" << endl;
+        if (dynamic_cast<SquareShield*>(equipamentos.at(i))) cout << "Escudo quadrado" << endl;
+        if (dynamic_cast<Shield*>(equipamentos.at(i))) cout << "Escudo" << endl;
+        if (dynamic_cast<LongSword*>(equipamentos.at(i))) cout << "Espada Longa" << endl;
+        if (dynamic_cast<Daggers*>(equipamentos.at(i))) cout << "Adagas" << endl;
+        if (dynamic_cast<SimpleAxe*>(equipamentos.at(i))) cout << "Machado simples" << endl;
+        if (dynamic_cast<DoubleAxe*>(equipamentos.at(i))) cout << "Machado duplo" << endl;
+        if (dynamic_cast<Hammer*>(equipamentos.at(i))) cout << "Martelo" << endl;
+        if (dynamic_cast<Lancer*>(equipamentos.at(i))) cout << "Lança" << endl;
+
+        cout << "Durabilidade: " << equipamentos.at(i)->getResistance() << endl;
+        cout << "Peso: " << equipamentos.at(i)->getWeight() << endl;
+        cout << "Dano extra: " << equipamentos.at(i)->getExdamage() << endl;
+        cout << "Defesa extra: " << equipamentos.at(i)->getExdefense() << endl;
+        cout << "alcance: " << equipamentos.at(i)->getRange() << endl;
+        if (LongRange *longweapon = dynamic_cast<LongRange*>(equipamentos.at(i))) cout << "Munição: "  << longweapon->getCargo() << endl;
+
+        bar();
+    } 
 }
 
 void teamManeger (vector<Player*> &party)
@@ -248,6 +488,7 @@ void partyAssembler (vector<Player*> &party)
 
    choices.clear();
 }
+
 int choosehand(){
     int escolha = 99;
     cout << "Com qual(s) mao(s) voce ira atacar: \n";
@@ -318,7 +559,7 @@ team mission1(Player& player){
         wait(1000);
         clear_screen();
         }
-        if(goblins.at(g)->getLife() < 0){  
+        if(goblins.at(g)->getLife() <= 0){  
             deadgoblin();
             wait(1000);
             clear_screen();
@@ -339,12 +580,12 @@ team mission1(Player& player){
         wait(500);
         cout << "A cidade queima pela chegada de um dragao, pois nao houve quem os salvesse.\n";
 
+    } else {
+        partyy.player = true;
     }
-    partyy.player = true;
     return partyy;
 
 }
-
 
 team mission2(vector<Player*>& players, Player& player){
     team partyy;
