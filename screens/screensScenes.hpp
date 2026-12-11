@@ -18,4 +18,6 @@ void eaxe();
 void esword();
 void edaggers();
 void espear();
+void dragoneyes();
+
 #endif

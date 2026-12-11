@@ -6,29 +6,48 @@ Player* loadPlayer(string partyMember)
     ifstream file(filePath.c_str());
 
     if (!file.is_open()) {
-        cout << "Erro ao abrir o arquivo de atributos!" << endl;
+        cout << "Erro ao abrir o arquivo de atributos de " << partyMember <<"!" << endl;
         return nullptr;
     }
 
     string name;
     getline(file, name);
     if (name.length() < 1) {
+        cout << "player e nulo!!" << endl;
         return nullptr;
     }
 
+    int id;
     double life;
     double baseDamage;
     double resistance;  
     int weight;
     int coins;
+    double EspecificClassAtribute;
 
+    file >> id;
     file >> life;
     file >> baseDamage;
     file >> resistance;
     file >> weight;
     file >> coins;
+    
 
-    Player *player = new Player(name, life, baseDamage, resistance, weight, coins, nullptr, nullptr, nullptr, nullptr);
+    if (id == 4) file >> EspecificClassAtribute;
+    if (id == 5) file >> EspecificClassAtribute;
+    if (id == 6) file >> EspecificClassAtribute;
+
+    Player *player = nullptr;
+    if (id == 0) player = new Player(name, life, baseDamage, resistance, weight, coins, nullptr, nullptr, nullptr);//, nullptr);
+    else if (id == 1) player = new Archer(name, life, baseDamage, resistance, weight, coins, nullptr, nullptr, nullptr);//, nullptr);
+    else if (id == 2) player = new Knight(name, life, baseDamage, resistance, weight, coins, nullptr, nullptr, nullptr);//, nullptr);
+    else if (id == 3) player = new Murder(name, life, baseDamage, resistance, weight, coins, nullptr, nullptr, nullptr);//, nullptr);
+    else if (id == 4) player = new Spearman(name, life, baseDamage, resistance, weight, EspecificClassAtribute, coins, nullptr, nullptr, nullptr);//, nullptr);
+    else if (id == 5) player = new Warrior(name, life, baseDamage, resistance, weight, coins, EspecificClassAtribute, nullptr, nullptr, nullptr);//, nullptr);
+    else if (id == 6) player = new Cleric(name, life, baseDamage, resistance, weight, coins, EspecificClassAtribute, nullptr, nullptr, nullptr);//, nullptr);
+    else {
+        cout << "id do arquivo txt invalido" << endl;
+    }
 
     return player;
 }
@@ -256,7 +275,7 @@ Equipment* loadWeapon(string currentWeapon, string partyMember)
     }
 }
 
-Armor* loadArmor(string partyMember) 
+Armor*  loadArmor(string partyMember) 
 {
     string filePath = "./save/" + partyMember + "/armor.txt";
     ifstream file(filePath.c_str());
@@ -277,7 +296,7 @@ Armor* loadArmor(string partyMember)
     double weight;
     double defenseResistense;
 
-    file >> name;
+    getline(file, name);
     file >> resistance;
     file >> weight;
     file >> defenseResistense;

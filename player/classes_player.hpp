@@ -28,7 +28,7 @@ class Player{
 
     public:
         Player(string name="\0", double life=1.0, double baseDamage=0.0, double resistance=0.0, int weight = 2, int coins = 0, 
-                Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr, vector<Itens*>* itens = nullptr)
+                Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr) //, vector<Itens*>* itens = nullptr)
            : name(name), life(life), baseDamage(baseDamage), resistance(resistance), weight(weight), coins(coins), PrimaryWeapon(PrimaryWeapon), SecondaryWeapon(SecondaryWeapon), armor(armor)//, itens(itens)
         {}
 
@@ -36,6 +36,10 @@ class Player{
             delete PrimaryWeapon;
             delete SecondaryWeapon;
             delete armor;
+        }
+
+        virtual const int getId() {
+            return 0;
         }
 
         const string& getName(){ 
@@ -128,6 +132,10 @@ class Archer : public Player{
             if(PrimaryWeapon && PrimaryWeapon->getName().find("Crossbow") != string::npos) return PrimaryWeapon->getRange()*1.5;
             if(SecondaryWeapon && SecondaryWeapon->getName().find("Crossbow") != string::npos) return SecondaryWeapon->getRange()*1.5;
             return 0;
+        }
+
+        const int getId() {
+            return 1;
         }
 
         bool doubleShootting() { 
@@ -316,6 +324,10 @@ class Knight : public Player{
                     Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
         {}
+
+        const int getId() {
+            return 2;
+        }
 
         bool defesenve_stance() { 
             return (rand() % 3) == 1; 
@@ -540,6 +552,10 @@ class Murder : public Player{
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
         {}
 
+        const int getId() {
+            return 3;
+        }
+
         bool defesenve_futive(int w) { 
             return (rand() % w) < 2; 
         }
@@ -709,6 +725,10 @@ class Spearman : public Player{
                     Equipment* PrimaryWeapon = nullptr, Equipment* SecondaryWeapon = nullptr, Armor* armor = nullptr)//, vector<Itens*>* itens = nullptr) 
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
         , acceleration(acceleration){}
+
+        const int getId() {
+            return 4;
+        }
 
         double getAcceleration(){
             return acceleration;
@@ -886,6 +906,14 @@ class Warrior : public Player{
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
             , lifeRef(life){}
 
+        const int getId() {
+            return 5;
+        }
+
+        const double getLifeRef(){
+            return lifeRef;
+        }
+
         void setLife(double newlife) override {
             if(life < (life+newlife)) lifeRef = life+newlife;
             life += newlife;
@@ -1054,6 +1082,15 @@ class Cleric : public Player{
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
             , faith(faith){}
 
+
+        const int getId() {
+            return 6;
+        }
+
+        const double getFaith() {
+            return faith;
+        }
+
         void setLife(double newlife) override {
             if(newlife > 0) newlife *= 2;
             life += newlife;
@@ -1183,6 +1220,8 @@ class Goblin : public Player{
             : Player(name, life, baseDamage, resistance, weight, coins, PrimaryWeapon, SecondaryWeapon, armor)//, itens)
             , liferef(life){}
 
+
+        
 
         void steal(Player& target){ 
             int coin = target.getCoins() / 4;

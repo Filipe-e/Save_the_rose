@@ -22,6 +22,8 @@ struct team
     bool teammate2;
 };
 
+void wait(int milisecond);
+void clear_screen(void);
 Player* playerCreator(void);
 void equipamentGiver(Player &player);
 vector<Player*> partyGenarator();
@@ -29,9 +31,8 @@ void printPlayers (vector<Player*> players);
 void printEquipament (vector<Equipment*> equipamentos);
 void teamManeger (vector<Player*> &party);
 void partyAssembler (vector<Player*> &party);
+int choosehand(void);
 team mission1(Player& player);
 team mission2(vector<Player*>& players);
-team mission3(vector<Player*>& players);
-void wait(int milisecond);
-void clear_screen();
+
 #endif 

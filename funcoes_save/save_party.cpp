@@ -12,6 +12,7 @@ void savePlayer(Player &player, string partyMember)
     }
 
     fprintf(file, "%s\n", player.getName().c_str());
+    fprintf(file, "%i\n", player.getId());
     fprintf(file, "%lf\n", player.getLife());
     fprintf(file, "%lf\n", player.getBaseDamage());
     fprintf(file, "%lf\n", player.getResistance());
@@ -140,4 +141,5 @@ void saveMission(int milestone)
     }
 
     fprintf(file, "%i\n", milestone);
+    fclose(file);
 }
